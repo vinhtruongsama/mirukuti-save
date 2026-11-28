@@ -22,11 +22,11 @@ export const YearSelector = ({ variant = 'light' }: { variant?: 'light' | 'dark'
           flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition-all outline-none border
           ${isDark 
             ? 'bg-brand-stone-900/50 border-brand-stone-800 text-brand-stone-200 hover:bg-brand-stone-800 hover:border-brand-stone-700 shadow-xl shadow-black/20' 
-            : 'bg-white/80 backdrop-blur-md border-brand-stone-200 text-brand-stone-700 hover:bg-white hover:border-brand-emerald-200 shadow-sm'
+            : 'bg-white/80 backdrop-blur-md border-brand-stone-200 text-brand-stone-700 hover:bg-white hover:border-[#168F7F]/40 shadow-sm'
           }
         `}
       >
-        <Calendar className={`w-4 h-4 ${isDark ? 'text-brand-stone-500' : 'text-brand-emerald-600'}`} />
+        <Calendar className={`w-4 h-4 ${isDark ? 'text-brand-stone-500' : 'text-[#168F7F]'}`} />
         <Select.Value placeholder="学年度を選択">
           {selectedYear?.name}
         </Select.Value>
@@ -54,17 +54,17 @@ export const YearSelector = ({ variant = 'light' }: { variant?: 'light' | 'dark'
                   relative flex items-center gap-2 px-8 py-2.5 rounded-lg text-sm font-medium outline-none cursor-pointer transition-colors
                   ${isDark 
                     ? 'text-brand-stone-400 focus:bg-brand-stone-800 focus:text-brand-stone-100' 
-                    : 'text-brand-stone-600 focus:bg-brand-emerald-50 focus:text-brand-emerald-700'
+                    : 'text-brand-stone-600 focus:bg-[#EAF6F2] focus:text-[#087C6E]'
                   }
                   data-[state=checked]:font-bold
                 `}
               >
                 <Select.ItemText>{year.name}</Select.ItemText>
                 <Select.ItemIndicator className="absolute left-2 flex items-center">
-                  <Check className={`w-4 h-4 ${isDark ? 'text-brand-emerald-500' : 'text-brand-emerald-600'}`} />
+                  <Check className={`w-4 h-4 ${isDark ? 'text-brand-emerald-500' : 'text-[#168F7F]'}`} />
                 </Select.ItemIndicator>
                 {year.is_current && (
-                  <span className={`ml-auto text-[10px] uppercase tracking-tighter px-1.5 py-0.5 rounded-sm font-bold ${isDark ? 'bg-brand-emerald-950/30 text-brand-emerald-500' : 'bg-brand-emerald-100 text-brand-emerald-600'}`}>
+                  <span className={`ml-auto text-[10px] uppercase tracking-tighter px-1.5 py-0.5 rounded-sm font-bold ${isDark ? 'bg-brand-emerald-950/30 text-brand-emerald-500' : 'bg-[#EAF6F2] text-[#087C6E]'}`}>
                     現在
                   </span>
                 )}

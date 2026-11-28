@@ -314,30 +314,30 @@ export default function ActivitiesAdmin() {
   return (
     <div className="min-h-screen relative overflow-hidden p-4 lg:pt-4 lg:px-10">
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#4F5BD5]/5 blur-[120px] rounded-full" />
+        <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#168F7F]/5 blur-[120px] rounded-full" />
         <div className="absolute bottom-[5%] left-[-10%] w-[600px] h-[600px] bg-[#FEDA75]/3 blur-[150px] rounded-full" />
-        <div className="absolute top-[20%] left-[20%] w-[400px] h-[400px] bg-[#D62976]/5 blur-[100px] rounded-full" />
+        <div className="absolute top-[20%] left-[20%] w-[400px] h-[400px] bg-[#F24735]/5 blur-[100px] rounded-full" />
       </div>
 
       <div className="relative z-10 max-w-[1600px] mx-auto space-y-6">
         {/* Header Section: Compacted */}
-        <div className="flex flex-row justify-between items-center pb-4 border-b border-white/5">
+        <div className="admin-page-header">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="flex items-start gap-6"
+            className="admin-page-header-title"
           >
             {/* Vertical Gradient Bar */}
-            <div className="w-1.5 h-10 rounded-full bg-gradient-to-b from-[#D62976] to-[#4F5BD5] mt-1 hidden sm:block" />
+            <div className="w-1.5 h-10 rounded-full bg-gradient-to-b from-[#F24735] to-[#168F7F]" />
 
-            <div className="flex flex-col gap-3 text-left">
-              <h1 className="text-4xl md:text-4xl font-black text-brand-stone-900 tracking-tighter leading-none">
+            <div className="flex min-w-0 flex-col text-left">
+              <h1 className="admin-page-title text-brand-stone-900 tracking-tighter">
                 活動管理
               </h1>
             </div>
           </motion.div>
 
-          <div className="flex items-center gap-2">
+          <div className="admin-page-header-actions">
 
             <motion.button
               initial={{ opacity: 0, scale: 0.9 }}
@@ -345,7 +345,7 @@ export default function ActivitiesAdmin() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => openForm()}
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#D62976] to-[#4F5BD5] text-white rounded-2xl text-[13px] font-black shadow-[0_10px_20px_rgba(214,41,118,0.15)] transition-all uppercase tracking-widest shrink-0"
+              className="flex h-12 items-center gap-2 rounded-2xl bg-gradient-to-r from-[#F24735] to-[#168F7F] px-4 sm:px-6 text-[13px] font-black text-white shadow-[0_10px_20px_rgba(242,71,53,0.15)] transition-all uppercase tracking-widest shrink-0"
             >
               <Plus className="w-3.5 h-3.5" /> <span className="hidden sm:inline">イベント</span><span className="sm:hidden">追加</span>
             </motion.button>
@@ -354,7 +354,7 @@ export default function ActivitiesAdmin() {
 
         {/* Search Bar Row: Occupying Full Width since Stats are removed */}
         <div className="relative group flex gap-4">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#D62976]/5 to-[#4F5BD5]/5 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#F24735]/5 to-[#168F7F]/5 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
           <div className="relative flex-1 flex items-center bg-white border-2 border-gray-400 rounded-2xl p-1 shadow-sm">
             <Search className="ml-4 w-4 h-4 text-gray-400" />
             <input
@@ -368,7 +368,7 @@ export default function ActivitiesAdmin() {
         </div>
 
         {isLoading ? (
-          <div className="flex justify-center py-20"><Loader2 className="w-12 h-12 text-[#D62976] animate-spin" /></div>
+          <div className="flex justify-center py-20"><Loader2 className="w-12 h-12 text-[#F24735] animate-spin" /></div>
         ) : filteredData.length === 0 ? (
           <div className="text-center py-32 bg-white border border-gray-100 rounded-[3rem] shadow-sm">
             <Activity className="w-16 h-16 text-gray-200 mx-auto mb-6" />
@@ -427,7 +427,7 @@ export default function ActivitiesAdmin() {
                     className={cn(
                       "absolute top-6 right-6 w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg transition-all z-20 active:scale-90",
                       act.is_pinned
-                        ? "bg-[#4F5BD5] text-white shadow-[#4F5BD5]/30"
+                        ? "bg-[#168F7F] text-white shadow-[#168F7F]/30"
                         : "bg-white/90 text-gray-400 border border-white/50 backdrop-blur-md opacity-0 group-hover:opacity-100"
                     )}
                     title={act.is_pinned ? '固定を解除' : 'トップに固定'}
@@ -449,7 +449,7 @@ export default function ActivitiesAdmin() {
                   <div className="absolute -top-7 left-8 right-8 z-30">
                     <Link
                       to={`/admin/activities/${act.id}`}
-                      className="w-full relative flex items-center justify-center gap-3 px-6 py-4.5 bg-gradient-to-r from-[#D62976] to-[#4F5BD5] text-white rounded-2xl text-[14px] font-black uppercase tracking-[0.2em] shadow-xl shadow-[#4F5BD5]/30 hover:scale-[1.03] active:scale-95 transition-all duration-300"
+                      className="w-full relative flex items-center justify-center gap-3 px-6 py-4.5 bg-gradient-to-r from-[#F24735] to-[#168F7F] text-white rounded-2xl text-[14px] font-black uppercase tracking-[0.2em] shadow-xl shadow-[#168F7F]/30 hover:scale-[1.03] active:scale-95 transition-all duration-300"
                     >
                       <Activity className="w-4 h-12" />
                       <span>出欠管理</span>
@@ -459,7 +459,7 @@ export default function ActivitiesAdmin() {
                   <span className="text-[13px] font-black text-gray-300 uppercase tracking-[0.3em] mb-2">
                     {format(new Date(act.date), 'yyyy.MM.dd')}
                   </span>
-                  <h3 className="text-xl font-black text-gray-900 mb-6 line-clamp-2 leading-tight group-hover:text-[#4F5BD5] transition-colors">{act.title}</h3>
+                  <h3 className="admin-section-title text-gray-900 mb-6 line-clamp-2 leading-tight group-hover:text-[#168F7F] transition-colors">{act.title}</h3>
 
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <div className="bg-gray-50 rounded-2xl p-4 flex flex-col">
@@ -483,7 +483,7 @@ export default function ActivitiesAdmin() {
 
                     <button
                       onClick={() => togglePinMutation.mutate({ id: act.id, isPinned: !act.is_pinned })}
-                      className={`lg:hidden w-14 h-14 rounded-2xl flex items-center justify-center active:scale-90 transition-all border-2 shadow-sm ${act.is_pinned ? 'bg-[#4F5BD5] text-white border-[#4F5BD5]' : 'bg-white text-stone-900 border-stone-100'
+                      className={`lg:hidden w-14 h-14 rounded-2xl flex items-center justify-center active:scale-90 transition-all border-2 shadow-sm ${act.is_pinned ? 'bg-[#168F7F] text-white border-[#168F7F]' : 'bg-white text-stone-900 border-stone-100'
                         }`}
                     >
                       {act.is_pinned ? <PinOff size={20} /> : <Pin size={20} />}
@@ -504,7 +504,7 @@ export default function ActivitiesAdmin() {
             <Dialog.Content className="fixed left-[50%] top-[50%] z-[60] w-full max-w-4xl translate-x-[-50%] translate-y-[-50%] bg-white border border-gray-200 shadow-[0_40px_100px_rgba(0,0,0,0.1)] sm:rounded-[3rem] p-0 overflow-hidden flex flex-col max-h-[90vh]">
 
               <div className="py-6 px-10 border-b border-gray-200 bg-gray-50/50 backdrop-blur-xl shrink-0 flex justify-between items-center relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#D62976]/5 blur-3xl rounded-full translate-x-10 -translate-y-10" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#F24735]/5 blur-3xl rounded-full translate-x-10 -translate-y-10" />
                 <div>
                   <Dialog.Title className="text-3xl font-black text-gray-900 tracking-tighter uppercase mb-2">
                     {editingActivity ? '内容を編集' : '新規イベント作成'}
@@ -523,12 +523,12 @@ export default function ActivitiesAdmin() {
                 </div>
               </div>
 
-              <div className="flex-1 px-10 py-2 overflow-y-auto [&::-webkit-scrollbar]:w-[4px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#D62976]/60 transition-all">
+              <div className="flex-1 px-10 py-2 overflow-y-auto [&::-webkit-scrollbar]:w-[4px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#F24735]/60 transition-all">
                 <form id="activity-form" onSubmit={handleSubmit((d) => saveMutation.mutate(d))} className="space-y-12">
                   {/* Image Part */}
                   <div className="space-y-1">
                     <div className="flex items-center gap-1">
-                      <div className="w-10 h-10 bg-[#D62976]/10 rounded-2xl flex items-center justify-center text-[#D62976]">
+                      <div className="w-10 h-10 bg-[#F24735]/10 rounded-2xl flex items-center justify-center text-[#F24735]">
                         <Camera className="w-5 h-5" />
                       </div>
                       <label className="text-[15px] font-black text-gray-800 uppercase tracking-widest">画像</label>
@@ -537,7 +537,7 @@ export default function ActivitiesAdmin() {
                     <div className="grid grid-cols-1 gap-7 w-full">
                       <div
                         onClick={() => coverInputRef.current?.click()}
-                        className="w-full h-40 border-2 border-dashed border-gray-200 hover:border-[#D62976]/50 bg-gray-50/50 rounded-[2.5rem] flex flex-col items-center justify-center overflow-hidden transition-all relative cursor-pointer shadow-inner"
+                        className="w-full h-40 border-2 border-dashed border-gray-200 hover:border-[#F24735]/50 bg-gray-50/50 rounded-[2.5rem] flex flex-col items-center justify-center overflow-hidden transition-all relative cursor-pointer shadow-inner"
                       >
 
                         {coverPreview ? (
@@ -566,11 +566,11 @@ export default function ActivitiesAdmin() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
                     <div className="space-y-3 sm:col-span-2">
                       <div className="flex items-center gap-3">
-                        <div className="w-1.5 h-4 bg-[#4F5BD5] rounded-full" />
+                        <div className="w-1.5 h-4 bg-[#168F7F] rounded-full" />
                         <label className="text-[14px] font-black text-gray-800 uppercase tracking-widest">イベント名 *</label>
                       </div>
-                      <input {...register('title')} className="w-full bg-gray-50 border border-gray-400 text-[#0f172a] rounded-3xl px-8 py-5 text-sm font-bold focus:bg-white focus:border-[#4F5BD5]/30 focus:shadow-[0_20px_40px_rgba(79,91,213,0.05)] outline-none transition-all placeholder:text-gray-300 uppercase tracking-widest" placeholder="イベント名を入力..." />
-                      {errors.title && <p className="text-[#D62976] text-[10px] font-black uppercase tracking-widest px-8 mt-2">{errors.title.message}</p>}
+                      <input {...register('title')} className="w-full bg-gray-50 border border-gray-400 text-[#0f172a] rounded-3xl px-8 py-5 text-sm font-bold focus:bg-white focus:border-[#168F7F]/30 focus:shadow-[0_20px_40px_rgba(22,143,127,0.05)] outline-none transition-all placeholder:text-gray-300 uppercase tracking-widest" placeholder="イベント名を入力..." />
+                      {errors.title && <p className="text-[#F24735] text-[10px] font-black uppercase tracking-widest px-8 mt-2">{errors.title.message}</p>}
                     </div>
 
                     <div className="space-y-3 sm:col-span-2">
@@ -583,14 +583,14 @@ export default function ActivitiesAdmin() {
 
                     <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-6">
                       {/* Event Date Card */}
-                      <div className="relative group/card p-6 bg-pink-50/30 border border-pink-100/50 rounded-[2.5rem] transition-all hover:bg-white hover:shadow-[0_20px_40px_rgba(214,41,118,0.05)]">
+                      <div className="relative group/card p-6 bg-rose-50/30 border border-rose-100/50 rounded-[2.5rem] transition-all hover:bg-white hover:shadow-[0_20px_40px_rgba(242,71,53,0.05)]">
                         <div className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 bg-[#D62976]/10 rounded-2xl flex items-center justify-center text-[#D62976] shadow-sm">
+                          <div className="w-10 h-10 bg-[#F24735]/10 rounded-2xl flex items-center justify-center text-[#F24735] shadow-sm">
                             <CalendarDays className="w-5 h-5" />
                           </div>
                           <div>
                             <label className="text-[13px] font-black text-gray-900 uppercase tracking-widest block">開催日時 *</label>
-                            <span className="text-[10px] font-bold text-pink-500/60 uppercase tracking-widest">活動が行われる日</span>
+                            <span className="text-[10px] font-bold text-rose-500/60 uppercase tracking-widest">活動が行われる日</span>
                           </div>
                         </div>
                         <div className="relative group/input">
@@ -602,7 +602,7 @@ export default function ActivitiesAdmin() {
                               return val ? format(new Date(val), 'yyyy年M月d日(E)', { locale: ja }) : '';
                             })()}
                             placeholder="DD/MM/YYYY"
-                            className="w-full bg-white/50 border border-pink-200/50 text-[#0f172a] rounded-[1.5rem] px-4 py-3 text-sm font-black focus:bg-white focus:border-[#D62976]/30 outline-none transition-all shadow-sm cursor-pointer hover:border-[#D62976]/40"
+                            className="w-full bg-white/50 border border-rose-200/50 text-[#0f172a] rounded-[1.5rem] px-4 py-3 text-sm font-black focus:bg-white focus:border-[#F24735]/30 outline-none transition-all shadow-sm cursor-pointer hover:border-[#F24735]/40"
                           />
                           <input
                             type="date"
@@ -616,20 +616,20 @@ export default function ActivitiesAdmin() {
                               }
                             }}
                           />
-                          <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-pink-300 pointer-events-none transition-transform group-hover/input:translate-y-[-40%]" />
+                          <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-300 pointer-events-none transition-transform group-hover/input:translate-y-[-40%]" />
                         </div>
-                        {errors.date && <p className="text-[#D62976] text-[10px] font-black uppercase tracking-widest px-4 mt-2">{errors.date.message}</p>}
+                        {errors.date && <p className="text-[#F24735] text-[10px] font-black uppercase tracking-widest px-4 mt-2">{errors.date.message}</p>}
                       </div>
 
                       {/* Reg Deadline Card */}
-                      <div className="relative group/card p-6 bg-indigo-50/30 border border-indigo-100/50 rounded-[2.5rem] transition-all hover:bg-white hover:shadow-[0_20px_40px_rgba(79,91,213,0.05)]">
+                      <div className="relative group/card p-6 bg-teal-50/30 border border-teal-100/50 rounded-[2.5rem] transition-all hover:bg-white hover:shadow-[0_20px_40px_rgba(22,143,127,0.05)]">
                         <div className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 bg-[#4F5BD5]/10 rounded-2xl flex items-center justify-center text-[#4F5BD5] shadow-sm">
+                          <div className="w-10 h-10 bg-[#168F7F]/10 rounded-2xl flex items-center justify-center text-[#168F7F] shadow-sm">
                             <Clock className="w-5 h-5" />
                           </div>
                           <div>
                             <label className="text-[13px] font-black text-gray-900 uppercase tracking-widest block">申込締切 *</label>
-                            <span className="text-[10px] font-bold text-indigo-500/60 uppercase tracking-widest">参加登録の最後の日</span>
+                            <span className="text-[10px] font-bold text-teal-500/60 uppercase tracking-widest">参加登録の最後の日</span>
                           </div>
                         </div>
                         <div className="relative group/input">
@@ -641,7 +641,7 @@ export default function ActivitiesAdmin() {
                               return val ? format(new Date(val), 'yyyy年M月d日(E)', { locale: ja }) : '';
                             })()}
                             placeholder="DD/MM/YYYY"
-                            className="w-full bg-white/50 border border-indigo-200/50 text-[#0f172a] rounded-[1.5rem] px-4 py-3 text-sm font-black focus:bg-white focus:border-[#4F5BD5]/30 outline-none transition-all shadow-sm cursor-pointer hover:border-[#4F5BD5]/40"
+                            className="w-full bg-white/50 border border-teal-200/50 text-[#0f172a] rounded-[1.5rem] px-4 py-3 text-sm font-black focus:bg-white focus:border-[#168F7F]/30 outline-none transition-all shadow-sm cursor-pointer hover:border-[#168F7F]/40"
                           />
                           <input
                             type="date"
@@ -653,9 +653,9 @@ export default function ActivitiesAdmin() {
                               } catch (err) { }
                             }}
                           />
-                          <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-indigo-300 pointer-events-none transition-transform group-hover/input:translate-y-[-40%]" />
+                          <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-teal-300 pointer-events-none transition-transform group-hover/input:translate-y-[-40%]" />
                         </div>
-                        {errors.registration_deadline && <p className="text-[#D62976] text-[10px] font-black uppercase tracking-widest px-4 mt-2">{errors.registration_deadline.message}</p>}
+                        {errors.registration_deadline && <p className="text-[#F24735] text-[10px] font-black uppercase tracking-widest px-4 mt-2">{errors.registration_deadline.message}</p>}
                       </div>
 
                       {/* Cancel Deadline Card */}
@@ -701,7 +701,7 @@ export default function ActivitiesAdmin() {
                         <label className="text-[14px] font-black text-gray-800 uppercase tracking-widest">開催場所 *</label>
                       </div>
                       <input {...register('location')} className="w-full bg-gray-50 border border-gray-300 text-[#0f172a] rounded-3xl px-8 py-5 text-sm font-bold focus:bg-white outline-none transition-all placeholder:text-gray-300" placeholder="場所を入力..." />
-                      {errors.location && <p className="text-[#D62976] text-[10px] font-black uppercase tracking-widest px-8 mt-2">{errors.location.message}</p>}
+                      {errors.location && <p className="text-[#F24735] text-[10px] font-black uppercase tracking-widest px-8 mt-2">{errors.location.message}</p>}
                     </div>
 
                     <div className="space-y-3">
@@ -719,11 +719,11 @@ export default function ActivitiesAdmin() {
                         <div className="flex gap-4 p-1 bg-gray-50 rounded-3xl border border-gray-300 h-[62px] items-center px-4">
                           <label className="flex-1 cursor-pointer relative">
                             <input type="radio" value="internal" {...register('location_type')} className="peer opacity-0 absolute inset-0 w-full h-full cursor-pointer z-10" />
-                            <div className="w-full py-2 text-center rounded-xl text-[16px] font-black uppercase tracking-widest transition-all peer-checked:bg-white peer-checked:text-[#4F5BD5] peer-checked:shadow-sm text-gray-400 hover:text-gray-600">学内</div>
+                            <div className="w-full py-2 text-center rounded-xl text-[16px] font-black uppercase tracking-widest transition-all peer-checked:bg-white peer-checked:text-[#168F7F] peer-checked:shadow-sm text-gray-400 hover:text-gray-600">学内</div>
                           </label>
                           <label className="flex-1 cursor-pointer relative">
                             <input type="radio" value="external" {...register('location_type')} className="peer opacity-0 absolute inset-0 w-full h-full cursor-pointer z-10" />
-                            <div className="w-full py-2 text-center rounded-xl text-[16px] font-black uppercase tracking-widest transition-all peer-checked:bg-white peer-checked:text-[#D62976] peer-checked:shadow-sm text-gray-400 hover:text-gray-600">学外</div>
+                            <div className="w-full py-2 text-center rounded-xl text-[16px] font-black uppercase tracking-widest transition-all peer-checked:bg-white peer-checked:text-[#F24735] peer-checked:shadow-sm text-gray-400 hover:text-gray-600">学外</div>
                           </label>
                         </div>
                       </div>
@@ -803,19 +803,19 @@ export default function ActivitiesAdmin() {
                       </div>
 
                       {/* Pinned Toggle */}
-                      <div className="space-y-3 p-4 bg-[#4F5BD5]/5 rounded-[1.5rem] border border-[#4F5BD5]/10 flex items-center justify-between h-[62px] self-end mb-[1px]">
+                      <div className="space-y-3 p-4 bg-[#168F7F]/5 rounded-[1.5rem] border border-[#168F7F]/10 flex items-center justify-between h-[62px] self-end mb-[1px]">
                         <div className="flex items-center gap-3">
                           <div className={cn(
                             "w-10 h-10 rounded-xl flex items-center justify-center transition-all",
-                            useWatch({ control, name: 'is_pinned' }) ? 'bg-[#4F5BD5] text-white shadow-lg' : 'bg-white text-[#4F5BD5] border border-[#4F5BD5]/20'
+                            useWatch({ control, name: 'is_pinned' }) ? 'bg-[#168F7F] text-white shadow-lg' : 'bg-white text-[#168F7F] border border-[#168F7F]/20'
                           )}>
                             <Pin className="w-5 h-5" />
                           </div>
-                          <p className="text-[14px] font-black text-[#4F5BD5] uppercase tracking-widest leading-none">トップに固定</p>
+                          <p className="text-[14px] font-black text-[#168F7F] uppercase tracking-widest leading-none">トップに固定</p>
                         </div>
                         <label className="relative inline-flex items-center cursor-pointer">
                           <input type="checkbox" {...register('is_pinned')} className="sr-only peer" />
-                          <div className="w-12 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4F5BD5]"></div>
+                          <div className="w-12 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#168F7F]"></div>
                         </label>
                       </div>
                     </div>
@@ -823,11 +823,11 @@ export default function ActivitiesAdmin() {
                     <div className="sm:col-span-2 order-2 pt-10 border-t border-gray-100">
                       <div className="flex items-center gap-4 mb-8">
                         <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 bg-[#D62976]/10 rounded-2xl flex items-center justify-center text-[#D62976]">
+                          <div className="w-10 h-10 bg-[#F24735]/10 rounded-2xl flex items-center justify-center text-[#F24735]">
                             <Activity className="w-5 h-5" />
                           </div>
                           <div className="text-center sm:text-left">
-                            <h3 className="text-[16px] font-black text-gray-800 uppercase tracking-widest leading-none mb-1">追加質問</h3>
+                            <h3 className="admin-section-title text-gray-800 uppercase tracking-widest leading-none mb-1">追加質問</h3>
                           </div>
                         </div>
                       </div>
@@ -843,7 +843,7 @@ export default function ActivitiesAdmin() {
                               <button
                                 type="button"
                                 onClick={() => removeQuestion(index)}
-                                className="absolute -top-4 -right-4 w-9 h-9 bg-rose-50 border-2 border-rose-200 shadow-lg rounded-full flex items-center justify-center text-[#D62976] hover:bg-[#D62976] hover:text-white hover:border-[#D62976] transition-all z-20"
+                                className="absolute -top-4 -right-4 w-9 h-9 bg-rose-50 border-2 border-rose-200 shadow-lg rounded-full flex items-center justify-center text-[#F24735] hover:bg-[#F24735] hover:text-white hover:border-[#F24735] transition-all z-20"
                                 title="質問を削除"
                               >
                                 <X className="w-5 h-5" />
@@ -860,7 +860,7 @@ export default function ActivitiesAdmin() {
                                 />
                                 <select
                                   {...register(`registration_questions.${index}.type` as const)}
-                                  className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-sm font-black text-stone-700 outline-none transition-all focus:border-[#4F5BD5]"
+                                  className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-sm font-black text-stone-700 outline-none transition-all focus:border-[#168F7F]"
                                 >
                                   {ACTIVITY_REGISTRATION_QUESTION_TYPES.map((type) => (
                                     <option key={type.value} value={type.value}>
@@ -882,7 +882,7 @@ export default function ActivitiesAdmin() {
                                 <textarea
                                   {...register(`registration_questions.${index}.options_text` as const)}
                                   rows={4}
-                                  className="mt-3 w-full resize-none bg-indigo-50/50 border border-indigo-100 text-[#0f172a] rounded-2xl px-5 py-3 text-sm font-bold focus:bg-white outline-none transition-all shadow-sm"
+                                  className="mt-3 w-full resize-none bg-teal-50/50 border border-teal-100 text-[#0f172a] rounded-2xl px-5 py-3 text-sm font-bold focus:bg-white outline-none transition-all shadow-sm"
                                   placeholder={"選択肢を1行ずつ入力\n例：\n参加できる\n参加できない"}
                                 />
                               )}
@@ -895,7 +895,7 @@ export default function ActivitiesAdmin() {
                         <button
                           type="button"
                           onClick={() => appendQuestion({ prompt: '', answer_hint: '', type: 'short_text', options_text: '' })}
-                          className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg transition-all hover:bg-[#D62976] hover:shadow-[#D62976]/20"
+                          className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg transition-all hover:bg-[#F24735] hover:shadow-[#F24735]/20"
                           title="質問を追加"
                           aria-label="質問を追加"
                         >
@@ -907,11 +907,11 @@ export default function ActivitiesAdmin() {
                     <div className="sm:col-span-2 order-1 pt-10 border-t border-gray-100">
                       <div className="flex items-center gap-4 mb-8">
                         <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 bg-[#4F5BD5]/10 rounded-2xl flex items-center justify-center text-[#4F5BD5]">
+                          <div className="w-10 h-10 bg-[#168F7F]/10 rounded-2xl flex items-center justify-center text-[#168F7F]">
                             <CalendarDays className="w-5 h-5" />
                           </div>
                           <div className="text-center sm:text-left">
-                            <h3 className="text-[15px] font-black text-gray-800 uppercase tracking-widest leading-none mb-1">スケジュール</h3>
+                            <h3 className="admin-section-title text-gray-800 uppercase tracking-widest leading-none mb-1">スケジュール</h3>
                           </div>
                         </div>
                       </div>
@@ -927,7 +927,7 @@ export default function ActivitiesAdmin() {
                             <button
                               type="button"
                               onClick={() => removeSession(index)}
-                              className="absolute -top-4 -right-4 w-9 h-9 bg-rose-50 border-2 border-rose-200 shadow-lg rounded-full flex items-center justify-center text-[#D62976] hover:bg-[#D62976] hover:text-white hover:border-[#D62976] transition-all z-20 group/delete"
+                              className="absolute -top-4 -right-4 w-9 h-9 bg-rose-50 border-2 border-rose-200 shadow-lg rounded-full flex items-center justify-center text-[#F24735] hover:bg-[#F24735] hover:text-white hover:border-[#F24735] transition-all z-20 group/delete"
                               title="セッションを削除"
                             >
                               <X className="w-5 h-5" />
@@ -946,7 +946,7 @@ export default function ActivitiesAdmin() {
                                       return val ? format(new Date(val), 'yyyy年M月d日(E)', { locale: ja }) : '';
                                     })()}
                                     placeholder="DD/MM/YYYY"
-                                    className="w-full bg-gray-50 border border-gray-100 text-[#0f172a] rounded-2xl pl-12 pr-4 py-3 text-sm font-bold focus:bg-white focus:border-[#4F5BD5]/30 outline-none transition-all shadow-sm cursor-pointer"
+                                    className="w-full bg-gray-50 border border-gray-100 text-[#0f172a] rounded-2xl pl-12 pr-4 py-3 text-sm font-bold focus:bg-white focus:border-[#168F7F]/30 outline-none transition-all shadow-sm cursor-pointer"
                                   />
                                   <input
                                     type="date"
@@ -958,7 +958,7 @@ export default function ActivitiesAdmin() {
                                       } catch (err) { }
                                     }}
                                   />
-                                  <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 shadow-sm pointer-events-none group-hover/input:text-[#4F5BD5] transition-colors" />
+                                  <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 shadow-sm pointer-events-none group-hover/input:text-[#168F7F] transition-colors" />
                                 </div>
                               </div>
                               <div className="space-y-2 col-span-1">
@@ -1025,7 +1025,7 @@ export default function ActivitiesAdmin() {
                         <button
                           type="button"
                           onClick={() => appendSession({ date: '', start_time: '', end_time: '', capacity: NaN })}
-                          className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg transition-all hover:bg-[#4F5BD5] hover:shadow-[#4F5BD5]/20"
+                          className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg transition-all hover:bg-[#168F7F] hover:shadow-[#168F7F]/20"
                           title="セッションを追加"
                           aria-label="セッションを追加"
                         >
@@ -1043,7 +1043,7 @@ export default function ActivitiesAdmin() {
                         whileTap={{ scale: 0.98 }}
                         type="submit"
                         disabled={saveMutation.isPending}
-                        className="w-full sm:w-auto order-1 sm:order-3 px-10 py-4 bg-gradient-to-r from-[#D62976] to-[#4F5BD5] text-white text-[14px] font-black uppercase tracking-[0.2em] rounded-2xl transition-all shadow-lg hover:shadow-[#D62976]/20 flex items-center justify-center gap-2 min-w-[180px]"
+                        className="w-full sm:w-auto order-1 sm:order-3 px-10 py-4 bg-gradient-to-r from-[#F24735] to-[#168F7F] text-white text-[14px] font-black uppercase tracking-[0.2em] rounded-2xl transition-all shadow-lg hover:shadow-[#F24735]/20 flex items-center justify-center gap-2 min-w-[180px]"
                       >
                         {saveMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : '保存'}
                       </motion.button>
@@ -1062,7 +1062,7 @@ export default function ActivitiesAdmin() {
                         <button
                           type="button"
                           onClick={() => setIsDeleteConfirmOpen(true)}
-                          className="w-full sm:w-auto order-3 sm:order-1 flex items-center justify-center gap-2 px-6 py-3.5 bg-rose-50 border border-rose-200 text-[#D62976] hover:bg-[#D62976] hover:text-white rounded-2xl text-[13px] font-black uppercase tracking-widest transition-all active:scale-95"
+                          className="w-full sm:w-auto order-3 sm:order-1 flex items-center justify-center gap-2 px-6 py-3.5 bg-rose-50 border border-rose-200 text-[#F24735] hover:bg-[#F24735] hover:text-white rounded-2xl text-[13px] font-black uppercase tracking-widest transition-all active:scale-95"
                         >
                           <Trash2 className="w-4 h-4" />
                           削除する

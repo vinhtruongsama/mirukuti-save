@@ -894,7 +894,7 @@ export default function SurveysAdmin() {
     const variants = [
       'bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.35),_transparent_35%),linear-gradient(135deg,_#ff8a00,_#ff5a1f)]',
       'bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.4),_transparent_28%),linear-gradient(135deg,_#fff4e8,_#ffd6b8)]',
-      'bg-[linear-gradient(135deg,_#0f8b8d,_#127681)]',
+      'bg-[linear-gradient(135deg,_#168F7F,_#087C6E)]',
       'bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.45),_transparent_26%),linear-gradient(135deg,_#dff6f2,_#b4dfe3)]',
     ];
     const seed = (survey.title.length + index) % variants.length;
@@ -928,24 +928,26 @@ export default function SurveysAdmin() {
 
   return (
     <div className="min-h-full space-y-6 md:space-y-8 pb-10 md:pb-16">
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:gap-6">
-        <div className="flex items-center gap-4">
-          <div className="w-1.5 h-12 rounded-full bg-gradient-to-b from-[#4F5BD5] to-[#D62976]" />
-          <div>
-            <h1 className="text-[30px] sm:text-[34px] lg:text-[48px] font-black text-stone-900 tracking-tighter leading-none">アンケート</h1>
-            <p className="text-[12px] font-black uppercase tracking-[0.3em] text-stone-400 mt-2">フォーム管理</p>
+      <header className="admin-page-header">
+        <div className="admin-page-header-title">
+          <div className="w-1.5 h-10 rounded-full bg-gradient-to-b from-[#F24735] to-[#168F7F]" />
+          <div className="min-w-0">
+            <h1 className="admin-page-title text-stone-900 tracking-tighter">アンケート</h1>
+            <p className="text-[11px] font-bold text-stone-400 sm:text-[13px]">フォーム管理</p>
           </div>
         </div>
-        <button
+        <div className="admin-page-header-actions">
+          <button
           onClick={() => openEditor()}
-          className="h-12 sm:h-14 px-6 sm:px-8 bg-[#4F5BD5] hover:bg-[#434fc6] text-white rounded-2xl font-black text-[13px] tracking-widest shadow-lg shadow-indigo-200/70 flex items-center justify-center gap-3 active:scale-95 transition-all w-full sm:w-auto"
+          className="h-12 px-4 sm:px-6 bg-[#168F7F] hover:bg-[#087C6E] text-white rounded-2xl font-black text-[13px] tracking-wide shadow-lg shadow-teal-200/70 flex items-center justify-center gap-2 active:scale-95 transition-all shrink-0"
         >
-          <Plus className="w-5 h-5" />
+          <Plus className="w-4 h-4" />
           新規作成
-        </button>
+          </button>
+        </div>
       </header>
 
-      <section className="rounded-[2rem] border border-stone-200 bg-white shadow-lg shadow-stone-200/30 overflow-hidden">
+      <section className="overflow-hidden">
         <div className="border-b border-stone-200 px-4 py-3 md:px-6 md:py-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex gap-1 overflow-x-auto">
@@ -956,7 +958,7 @@ export default function SurveysAdmin() {
                   className={cn(
                     "h-10 px-4 rounded-t-xl border-b-2 font-black text-[13px] whitespace-nowrap transition-colors",
                     statusFilter === filter.key
-                      ? "border-[#0f8b8d] text-stone-900"
+                      ? "border-[#168F7F] text-stone-900"
                       : "border-transparent text-stone-500 hover:text-stone-800"
                   )}
                 >
@@ -972,7 +974,7 @@ export default function SurveysAdmin() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="キーワードで絞り込み"
-                  className="h-11 w-full rounded-xl border border-stone-200 bg-white pl-10 pr-4 text-[14px] font-medium text-stone-800 outline-none transition focus:border-[#0f8b8d]"
+                  className="h-11 w-full rounded-xl border border-stone-200 bg-white pl-10 pr-4 text-[14px] font-medium text-stone-800 outline-none transition focus:border-[#168F7F]"
                 />
               </div>
               <div className="hidden sm:flex items-center gap-1 rounded-xl border border-stone-200 bg-white p-1">
@@ -986,7 +988,7 @@ export default function SurveysAdmin() {
                 <button
                   type="button"
                   onClick={() => setGalleryView('grid')}
-                  className={cn("h-9 w-9 rounded-lg flex items-center justify-center", galleryView === 'grid' ? "bg-[#e7f6f2] text-[#0f8b8d]" : "text-stone-400")}
+                  className={cn("h-9 w-9 rounded-lg flex items-center justify-center", galleryView === 'grid' ? "bg-[#e7f6f2] text-[#168F7F]" : "text-stone-400")}
                 >
                   <LayoutGrid className="w-4 h-4" />
                 </button>
@@ -997,7 +999,7 @@ export default function SurveysAdmin() {
 
         <div className="p-4 md:p-6">
             {isLoading ? (
-              <div className="py-24 flex justify-center"><Loader2 className="w-7 h-7 animate-spin text-[#0f8b8d]" /></div>
+              <div className="py-24 flex justify-center"><Loader2 className="w-7 h-7 animate-spin text-[#168F7F]" /></div>
             ) : filteredSurveys.length === 0 ? (
               <div className="rounded-[1.75rem] border border-dashed border-stone-200 bg-stone-50/60 py-20 text-center">
                 <p className="text-stone-300 font-black tracking-widest text-[12px]">まだアンケートがありません</p>
@@ -1060,14 +1062,14 @@ export default function SurveysAdmin() {
                           <button
                             type="button"
                             onClick={(e) => { e.stopPropagation(); openEditor(survey); }}
-                            className="h-9 w-full rounded-xl bg-gradient-to-r from-[#D62976] to-[#6C5CE7] px-3 sm:min-w-[88px] sm:px-4 text-[13px] sm:text-[15px] font-black text-white shadow-[0_10px_24px_-12px_rgba(108,92,231,0.7)]"
+                            className="h-9 w-full rounded-xl bg-gradient-to-r from-[#F24735] to-[#168F7F] px-3 sm:min-w-[88px] sm:px-4 text-[13px] sm:text-[15px] font-black text-white shadow-[0_10px_24px_-12px_rgba(22,143,127,0.45)]"
                           >
                             編集
                           </button>
                           <button
                             type="button"
                             onClick={() => { setActiveSurveyId(survey.id); setActiveTab('responses'); }}
-                            className="h-9 w-full rounded-xl bg-[#e7f6f2] px-1.5 sm:min-w-[76px] sm:px-3 text-[10px] sm:text-[12px] font-black text-[#0f8b8d] whitespace-nowrap"
+                            className="h-9 w-full rounded-xl bg-[#e7f6f2] px-1.5 sm:min-w-[76px] sm:px-3 text-[10px] sm:text-[12px] font-black text-[#168F7F] whitespace-nowrap"
                           >
                             {`回答 (${responseCountBySurvey.get(survey.id) || 0})`}
                           </button>
@@ -1095,7 +1097,7 @@ export default function SurveysAdmin() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                   <p className="text-[11px] font-black tracking-[0.24em] text-stone-400">{STATUS_LABELS[activeSurvey.status]}</p>
-                    <h2 className="mt-1 text-[32px] md:text-2xl font-black text-stone-900 leading-none truncate">{activeSurvey.title}</h2>
+                    <h2 className="admin-page-title mt-1 text-stone-900 leading-none truncate">{activeSurvey.title}</h2>
                     <p className="mt-2 text-sm font-bold text-stone-500">{`回答 ${activeSurveyResponseCount} / 未回答 ${unansweredMembers.length}`}</p>
                   </div>
                   <button
@@ -1111,13 +1113,13 @@ export default function SurveysAdmin() {
                   <button
                     onClick={() => setIsExportModalOpen(true)}
                     disabled={responses.length === 0}
-                    className="h-10 rounded-xl bg-gradient-to-r from-[#0f8b8d] to-[#4F5BD5] px-3 text-white font-black text-[12px] flex items-center justify-center gap-2 shadow-[0_10px_24px_-12px_rgba(79,91,213,0.55)] disabled:opacity-40"
+                    className="h-10 rounded-xl bg-gradient-to-r from-[#168F7F] to-[#168F7F] px-3 text-white font-black text-[12px] flex items-center justify-center gap-2 shadow-[0_10px_24px_-12px_rgba(22,143,127,0.55)] disabled:opacity-40"
                   >
                     <Download className="w-4 h-4" /> エクスポート
                   </button>
                   <button
                     onClick={() => openEditor(activeSurvey)}
-                    className="h-10 rounded-xl bg-gradient-to-r from-[#D62976] to-[#6C5CE7] px-3 text-white font-black text-[15px] flex items-center justify-center gap-2 shadow-[0_10px_24px_-12px_rgba(108,92,231,0.7)]"
+                    className="h-10 rounded-xl bg-gradient-to-r from-[#F24735] to-[#168F7F] px-3 text-white font-black text-[15px] flex items-center justify-center gap-2 shadow-[0_10px_24px_-12px_rgba(22,143,127,0.45)]"
                   >
                     <Settings2 className="w-4 h-4" /> 編集
                   </button>
@@ -1160,11 +1162,11 @@ export default function SurveysAdmin() {
                   mobileResponseView !== 'answered' && "hidden md:block"
                 )}>
                   <div className="mb-4 flex items-center justify-between gap-3">
-                    <h3 className="text-sm font-black text-stone-900 tracking-[0.18em] uppercase">回答済み</h3>
+                    <h3 className="admin-section-title text-stone-900 tracking-[0.18em] uppercase">回答済み</h3>
                     <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-700">{responses.length}名</span>
                   </div>
                   {responsesLoading ? (
-                    <div className="py-16 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-[#0f8b8d]" /></div>
+                    <div className="py-16 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-[#168F7F]" /></div>
                   ) : responses.length === 0 ? (
                     <div className="py-12 text-center text-stone-300 font-black tracking-widest text-[12px]">回答はまだありません</div>
                   ) : (
@@ -1193,11 +1195,11 @@ export default function SurveysAdmin() {
                   mobileResponseView !== 'unanswered' && "hidden md:block"
                 )}>
                   <div className="mb-4 flex items-center justify-between gap-3">
-                    <h3 className="text-sm font-black text-stone-900 tracking-[0.18em] uppercase">未回答</h3>
+                    <h3 className="admin-section-title text-stone-900 tracking-[0.18em] uppercase">未回答</h3>
                     <span className="rounded-full bg-rose-50 px-3 py-1 text-[11px] font-black text-rose-600">{unansweredMembers.length}名</span>
                   </div>
                   {eligibleMembersLoading ? (
-                    <div className="py-16 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-[#0f8b8d]" /></div>
+                    <div className="py-16 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-[#168F7F]" /></div>
                   ) : unansweredMembers.length === 0 ? (
                     <div className="py-12 text-center text-stone-300 font-black tracking-widest text-[12px]">未回答者はいません</div>
                   ) : (
@@ -1227,7 +1229,7 @@ export default function SurveysAdmin() {
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 20 }}
-              className="relative bg-[#ede7f6] w-full max-w-[1100px] max-h-[98vh] md:max-h-[95vh] overflow-y-auto rounded-none md:rounded-2xl shadow-2xl p-3 md:p-6 custom-scrollbar border border-[#d6d1e9]"
+              className="relative bg-[#EAF6F2] w-full max-w-[1100px] max-h-[98vh] md:max-h-[95vh] overflow-y-auto rounded-none md:rounded-2xl shadow-2xl p-3 md:p-6 custom-scrollbar border border-[#DDE5E1]"
             >
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-2">
@@ -1243,15 +1245,15 @@ export default function SurveysAdmin() {
               {editorStep === 'setup' ? (
                   <div className="space-y-5">
                     <div className="px-2 py-1 md:py-2">
-                      <h3 className="text-center text-[24px] md:text-[30px] font-medium tracking-tight text-[#2563eb]">フォーム設定</h3>
+                      <h3 className="admin-section-title text-center tracking-tight text-[#168F7F]">フォーム設定</h3>
                     </div>
 
                     <div className="rounded-[1.5rem] border border-stone-200 bg-white p-4 md:p-5 shadow-sm">
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-x-6 lg:gap-y-5">
                       <section>
                         <div className="mb-2 flex items-center gap-2">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0f8b8d] text-[11px] font-black text-white">1</span>
-                          <h4 className="text-[16px] font-black text-stone-800">ステータス</h4>
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#168F7F] text-[11px] font-black text-white">1</span>
+                          <h4 className="admin-section-title text-stone-800">ステータス</h4>
                         </div>
                         <select
                           value={draft.status}
@@ -1269,13 +1271,13 @@ export default function SurveysAdmin() {
 
                       <section>
                         <div className="mb-2 flex items-center gap-2">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0f8b8d] text-[11px] font-black text-white">2</span>
-                          <h4 className="text-[16px] font-black text-stone-800">回答モード</h4>
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#168F7F] text-[11px] font-black text-white">2</span>
+                          <h4 className="admin-section-title text-stone-800">回答モード</h4>
                         </div>
                         <select
                           value={draft.response_mode}
                           onChange={(e) => setDraft({ ...draft, response_mode: e.target.value as Survey['response_mode'] })}
-                          className="w-full h-11 rounded-xl border border-stone-200 bg-stone-50 px-4 text-[16px] font-black text-stone-900 outline-none focus:border-[#0f8b8d]"
+                          className="w-full h-11 rounded-xl border border-stone-200 bg-stone-50 px-4 text-[16px] font-black text-stone-900 outline-none focus:border-[#168F7F]"
                         >
                           <option value="single_editable">1回・編集可</option>
                           <option value="single_locked">1回・ロック</option>
@@ -1285,13 +1287,13 @@ export default function SurveysAdmin() {
 
                       <section>
                         <div className="mb-2 flex items-center gap-2">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0f8b8d] text-[11px] font-black text-white">3</span>
-                          <h4 className="text-[16px] font-black text-stone-800">回答対象</h4>
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#168F7F] text-[11px] font-black text-white">3</span>
+                          <h4 className="admin-section-title text-stone-800">回答対象</h4>
                         </div>
                         <select
                           value={draft.activity_id ? 'activity' : 'all'}
                           onChange={(e) => setAudienceMode(e.target.value as 'all' | 'activity')}
-                          className="w-full h-11 rounded-xl border border-stone-200 bg-stone-50 px-4 text-[16px] font-black text-stone-900 outline-none focus:border-[#0f8b8d]"
+                          className="w-full h-11 rounded-xl border border-stone-200 bg-stone-50 px-4 text-[16px] font-black text-stone-900 outline-none focus:border-[#168F7F]"
                         >
                           <option value="all">全て</option>
                           <option value="activity">活動ごと</option>
@@ -1300,7 +1302,7 @@ export default function SurveysAdmin() {
                         {draft.activity_id && (
                           <div className="mt-3 rounded-xl border border-stone-200 bg-white p-3">
                             <label className="mb-2 block text-[14px] font-black text-stone-500">対象活動</label>
-                            <select value={draft.activity_id} onChange={(e) => setActivityTarget(e.target.value)} className="w-full h-10 px-3 rounded-lg border border-stone-200 bg-stone-50 text-[15px] font-bold text-stone-900 outline-none focus:border-[#0f8b8d]">
+                            <select value={draft.activity_id} onChange={(e) => setActivityTarget(e.target.value)} className="w-full h-10 px-3 rounded-lg border border-stone-200 bg-stone-50 text-[15px] font-bold text-stone-900 outline-none focus:border-[#168F7F]">
                               {activities.map((activity: any) => <option key={activity.id} value={activity.id}>{activity.title}</option>)}
                             </select>
                           </div>
@@ -1309,13 +1311,13 @@ export default function SurveysAdmin() {
 
                       <section>
                         <div className="mb-2 flex items-center gap-2">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0f8b8d] text-[11px] font-black text-white">4</span>
-                          <h4 className="text-[16px] font-black text-stone-800">学年</h4>
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#168F7F] text-[11px] font-black text-white">4</span>
+                          <h4 className="admin-section-title text-stone-800">学年</h4>
                         </div>
                         <select
                           value={draft.target_config.years[0] ?? 'all'}
                           onChange={(e) => setYearFilter(e.target.value === 'all' ? 'all' : Number(e.target.value))}
-                          className="w-full h-11 rounded-xl border border-stone-200 bg-stone-50 px-4 text-[16px] font-black text-stone-900 outline-none focus:border-[#0f8b8d]"
+                          className="w-full h-11 rounded-xl border border-stone-200 bg-stone-50 px-4 text-[16px] font-black text-stone-900 outline-none focus:border-[#168F7F]"
                         >
                           <option value="all">全て</option>
                           {SURVEY_YEAR_OPTIONS.map((year) => (
@@ -1324,8 +1326,8 @@ export default function SurveysAdmin() {
                         </select>
 
                         <div className="mb-2 mt-6 flex items-center gap-2">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0f8b8d] text-[11px] font-black text-white">5</span>
-                          <h4 className="text-[16px] font-black text-stone-800">パスワード</h4>
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#168F7F] text-[11px] font-black text-white">5</span>
+                          <h4 className="admin-section-title text-stone-800">パスワード</h4>
                         </div>
                         <div className="relative">
                             <input
@@ -1333,7 +1335,7 @@ export default function SurveysAdmin() {
                               value={draft.password}
                               onChange={(e) => setDraft((prev) => ({ ...prev, password: e.target.value }))}
                               placeholder={draft.target_config.password_hash && !draft.password ? '設定済み（空欄で保存すると解除）' : '未入力ならパスワードなし'}
-                              className="w-full h-11 rounded-xl border border-stone-200 bg-white px-4 pr-12 text-[15px] font-bold text-stone-900 outline-none focus:border-[#0f8b8d]"
+                              className="w-full h-11 rounded-xl border border-stone-200 bg-white px-4 pr-12 text-[15px] font-bold text-stone-900 outline-none focus:border-[#168F7F]"
                             />
                             <button
                               type="button"
@@ -1357,7 +1359,7 @@ export default function SurveysAdmin() {
                       <button
                         type="button"
                         onClick={() => goToEditorStep('build')}
-                        className="h-10 min-w-[120px] rounded-xl bg-[#5f45d8] px-5 text-[13px] text-white font-black tracking-widest shadow-md shadow-indigo-200"
+                        className="h-10 min-w-[120px] rounded-xl bg-[#168F7F] px-5 text-[13px] text-white font-black tracking-widest shadow-md shadow-teal-200"
                       >
                         次へ
                       </button>
@@ -1379,13 +1381,13 @@ export default function SurveysAdmin() {
                         <p className="text-[12px] font-black tracking-[0.2em] text-stone-400">フォーム本文</p>
                       </div>
 
-                      <div className="p-2 rounded-xl bg-white border border-[#d1d5db] space-y-1 shadow-sm border-t-[8px] border-t-[#5f45d8]">
+                      <div className="p-2 rounded-xl bg-white border border-[#d1d5db] space-y-1 shadow-sm border-t-[8px] border-t-[#168F7F]">
                         <input
                           value={draft.title}
                           onChange={(e) => setDraft({ ...draft, title: e.target.value })}
                           placeholder="タイトル"
                           data-formattable="true"
-                          className="w-full p-1 pt-2 pb-[4px] bg-transparent border-0 border-b border-stone-300 rounded-none font-black text-[21px] leading-[1] text-stone-900 outline-none focus:border-[#5f45d8]"
+                          className="w-full p-1 pt-2 pb-[4px] bg-transparent border-0 border-b border-stone-300 rounded-none font-black text-[21px] leading-[1] text-stone-900 outline-none focus:border-[#168F7F]"
                         />
                         <textarea
                           value={draft.description}
@@ -1393,7 +1395,7 @@ export default function SurveysAdmin() {
                           placeholder="説明"
                           data-formattable="true"
                           rows={1}
-                          className="w-full py-1 p-1 pt-2 pb-[5px] bg-transparent border-0 border-b border-stone-300 rounded-none font-normal text-[16px] leading-[1] text-stone-700 outline-none focus:border-[#5f45d8] resize-none"
+                          className="w-full py-1 p-1 pt-2 pb-[5px] bg-transparent border-0 border-b border-stone-300 rounded-none font-normal text-[16px] leading-[1] text-stone-700 outline-none focus:border-[#168F7F] resize-none"
                         />
                       </div>
 
@@ -1407,16 +1409,16 @@ export default function SurveysAdmin() {
                           className={cn(
                             "rounded-xl bg-white border shadow-sm space-y-3 border-t-4 transition-all duration-200 cursor-pointer p-3 md:p-4",
                             activeQuestionIndex === idx
-                              ? "border-[#8ab4f8] border-t-[#0f8b8d] shadow-[0_0_0_2px_rgba(26,115,232,0.12)]"
-                              : "border-[#d1d5db] border-t-[#0f8b8d]"
+                              ? "border-[#85C7B3] border-t-[#168F7F] shadow-[0_0_0_2px_rgba(22,143,127,0.12)]"
+                              : "border-[#d1d5db] border-t-[#168F7F]"
                           )}
                         >
                           <div className="space-y-2 sm:space-y-0">
-                            <div className="sm:hidden min-w-0 flex items-center gap-2 text-[18px] font-black tracking-[0.18em] text-[#2563eb]">
+                            <div className="sm:hidden min-w-0 flex items-center gap-2 text-[18px] font-black tracking-[0.18em] text-[#168F7F]">
                               <span>{`問${idx + 1}`}</span>
-                              <span className="text-[#2563eb]">・</span>
+                              <span className="text-[#168F7F]">・</span>
                               <span className="truncate">{getQuestionTypeLabel(question.type)}</span>
-                              {question.required && <span className="text-[#d93025]">*</span>}
+                              {question.required && <span className="text-[#F24735]">*</span>}
                             </div>
                             <div className="sm:hidden flex items-center gap-2">
                               <label className="inline-flex items-center gap-2 text-[14px] font-black text-stone-600 whitespace-nowrap shrink-0">
@@ -1425,7 +1427,7 @@ export default function SurveysAdmin() {
                                   onClick={() => updateQuestion(idx, { required: !question.required })}
                                   className={cn(
                                     "relative w-10 h-6 rounded-full transition-colors",
-                                    question.required ? "bg-[#1a73e8]" : "bg-stone-300"
+                                    question.required ? "bg-[#168F7F]" : "bg-stone-300"
                                   )}
                                 >
                                   <span
@@ -1438,7 +1440,7 @@ export default function SurveysAdmin() {
                                 必須
                               </label>
                               <div className="flex items-center justify-center gap-1 shrink-0">
-                                <button type="button" onClick={() => moveQuestion(idx, -1)} disabled={idx === 0} className="w-8 h-8 rounded-full border border-blue-200 bg-blue-50 text-blue-600 flex items-center justify-center shadow-sm disabled:opacity-30">
+                                <button type="button" onClick={() => moveQuestion(idx, -1)} disabled={idx === 0} className="w-8 h-8 rounded-full border border-teal-200 bg-teal-50 text-teal-700 flex items-center justify-center shadow-sm disabled:opacity-30">
                                   <ArrowUp className="w-4 h-4" />
                                 </button>
                                 <button type="button" onClick={() => moveQuestion(idx, 1)} disabled={idx === draft.questions.length - 1} className="w-8 h-8 rounded-full border border-rose-200 bg-rose-50 text-rose-600 flex items-center justify-center shadow-sm disabled:opacity-30">
@@ -1457,7 +1459,7 @@ export default function SurveysAdmin() {
                                         : {}),
                                     });
                                   }}
-                                  className="w-full h-11 px-3 bg-white border border-stone-200 rounded-lg font-medium text-[16px] text-stone-800 outline-none focus:border-[#5f45d8]"
+                                  className="w-full h-11 px-3 bg-white border border-stone-200 rounded-lg font-medium text-[16px] text-stone-800 outline-none focus:border-[#168F7F]"
                                 >
                                   {SURVEY_QUESTION_TYPES.map((type) => (
                                     <option key={type.value} value={type.value}>{type.label}</option>
@@ -1480,18 +1482,18 @@ export default function SurveysAdmin() {
                               </button>
                             </div>
                             <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-3">
-                              <div className="min-w-0 flex items-center gap-3 text-[18px] font-black tracking-[0.18em] text-[#2563eb]">
+                              <div className="min-w-0 flex items-center gap-3 text-[18px] font-black tracking-[0.18em] text-[#168F7F]">
                                 <span>{`問${idx + 1}`}</span>
-                                <span className="text-[#2563eb]">・</span>
+                                <span className="text-[#168F7F]">・</span>
                                 <span className="truncate">{getQuestionTypeLabel(question.type)}</span>
-                                {question.required && <span className="text-[#d93025]">*</span>}
+                                {question.required && <span className="text-[#F24735]">*</span>}
                                 <label className="inline-flex items-center gap-3 text-[16px] font-black text-stone-600 whitespace-nowrap ml-2">
                                   <button
                                     type="button"
                                     onClick={() => updateQuestion(idx, { required: !question.required })}
                                     className={cn(
                                       "relative w-10 h-6 rounded-full transition-colors",
-                                      question.required ? "bg-[#1a73e8]" : "bg-stone-300"
+                                      question.required ? "bg-[#168F7F]" : "bg-stone-300"
                                     )}
                                   >
                                     <span
@@ -1505,7 +1507,7 @@ export default function SurveysAdmin() {
                                 </label>
                               </div>
                               <div className="flex items-center justify-center gap-2 mx-auto">
-                                <button type="button" onClick={() => moveQuestion(idx, -1)} disabled={idx === 0} className="w-8 h-8 rounded-full border border-blue-200 bg-blue-50 text-blue-600 flex items-center justify-center shadow-sm disabled:opacity-30">
+                                <button type="button" onClick={() => moveQuestion(idx, -1)} disabled={idx === 0} className="w-8 h-8 rounded-full border border-teal-200 bg-teal-50 text-teal-700 flex items-center justify-center shadow-sm disabled:opacity-30">
                                   <ArrowUp className="w-4 h-4" />
                                 </button>
                                 <button type="button" onClick={() => moveQuestion(idx, 1)} disabled={idx === draft.questions.length - 1} className="w-8 h-8 rounded-full border border-rose-200 bg-rose-50 text-rose-600 flex items-center justify-center shadow-sm disabled:opacity-30">
@@ -1525,7 +1527,7 @@ export default function SurveysAdmin() {
                                           : {}),
                                       });
                                     }}
-                                    className="w-full h-11 px-3 bg-white border border-stone-200 rounded-lg font-medium text-[16px] text-stone-800 outline-none focus:border-[#5f45d8]"
+                                    className="w-full h-11 px-3 bg-white border border-stone-200 rounded-lg font-medium text-[16px] text-stone-800 outline-none focus:border-[#168F7F]"
                                   >
                                     {SURVEY_QUESTION_TYPES.map((type) => (
                                       <option key={type.value} value={type.value}>{type.label}</option>
@@ -1557,7 +1559,7 @@ export default function SurveysAdmin() {
                             data-formattable="true"
                             data-autosize="true"
                             rows={2}
-                            className="w-full min-h-[56px] overflow-hidden px-3 py-2 bg-white border border-stone-200 rounded-lg font-semibold text-[16px] leading-6 text-stone-900 placeholder:text-[16px] placeholder:text-stone-400 outline-none focus:border-[#5f45d8] resize-none"
+                            className="w-full min-h-[56px] overflow-hidden px-3 py-2 bg-white border border-stone-200 rounded-lg font-semibold text-[16px] leading-6 text-stone-900 placeholder:text-[16px] placeholder:text-stone-400 outline-none focus:border-[#168F7F] resize-none"
                           />
                           <textarea
                             value={question.description}
@@ -1573,7 +1575,7 @@ export default function SurveysAdmin() {
                             <div className="space-y-1.5">
                               <div className="flex items-center justify-between gap-2">
                                 <p className="text-[16px] font-black text-stone-500">選択肢</p>
-                                <button type="button" onClick={() => addChoice(idx)} className="px-2.5 py-1.5 rounded-lg bg-[#4F5BD5]/10 text-[#4F5BD5] text-[14px] font-black flex items-center gap-1">
+                                <button type="button" onClick={() => addChoice(idx)} className="px-2.5 py-1.5 rounded-lg bg-[#168F7F]/10 text-[#168F7F] text-[14px] font-black flex items-center gap-1">
                                   <Plus className="w-3 h-3" /> 追加
                                 </button>
                               </div>
@@ -1588,7 +1590,7 @@ export default function SurveysAdmin() {
                                       placeholder={`選択${choiceIdx + 1}`}
                                       data-autosize="true"
                                       rows={1}
-                                      className="flex-1 min-w-0 min-h-[34px] overflow-hidden px-0 bg-transparent border-0 border-b border-stone-300 rounded-none font-medium text-[16px] leading-6 text-stone-900 placeholder:text-[16px] placeholder:text-stone-400 outline-none focus:border-[#5f45d8] resize-none"
+                                      className="flex-1 min-w-0 min-h-[34px] overflow-hidden px-0 bg-transparent border-0 border-b border-stone-300 rounded-none font-medium text-[16px] leading-6 text-stone-900 placeholder:text-[16px] placeholder:text-stone-400 outline-none focus:border-[#168F7F] resize-none"
                                     />
                                     <div className="hidden sm:flex items-center gap-2 shrink-0 mt-[2px]">
                                       <label className="h-10 w-[82px] px-2 rounded-lg bg-white border border-stone-200 flex items-center gap-1.5 shrink-0">
@@ -1641,7 +1643,7 @@ export default function SurveysAdmin() {
                         <button
                           onClick={() => saveMutation.mutate()}
                           disabled={saveMutation.isPending}
-                          className="inline-flex h-12 md:h-14 px-6 rounded-2xl bg-[#4F5BD5] hover:bg-[#434fc6] text-white font-black tracking-widest items-center justify-center gap-3 shadow-lg shadow-indigo-200 disabled:opacity-50"
+                          className="inline-flex h-12 md:h-14 px-6 rounded-2xl bg-[#168F7F] hover:bg-[#087C6E] text-white font-black tracking-widest items-center justify-center gap-3 shadow-lg shadow-teal-200 disabled:opacity-50"
                         >
                           {saveMutation.isPending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
                           保存
@@ -1671,7 +1673,7 @@ export default function SurveysAdmin() {
                         type="button"
                         onClick={() => saveMutation.mutate()}
                         disabled={saveMutation.isPending}
-                        className="h-11 min-w-[96px] rounded-xl bg-[#4F5BD5] text-white font-black text-[12px] flex items-center justify-center gap-2 shadow-lg shadow-indigo-200 disabled:opacity-50 px-3"
+                        className="h-11 min-w-[96px] rounded-xl bg-[#168F7F] text-white font-black text-[12px] flex items-center justify-center gap-2 shadow-lg shadow-teal-200 disabled:opacity-50 px-3"
                       >
                         {saveMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                         保存

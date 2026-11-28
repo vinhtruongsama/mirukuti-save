@@ -89,32 +89,35 @@ export default function ArchivedMembers() {
   return (
     <div className="min-h-full space-y-12 pb-20">
       {/* Editorial Header */}
-      <header className="flex items-center justify-between">
-        <div className="space-y-4">
-          <Link
-            to="/admin/members"
-            className="inline-flex items-center gap-3 px-8 py-3 bg-gradient-to-r from-[#4F5BD5] to-[#7B61FF] text-white rounded-full text-[14px] font-black shadow-lg shadow-indigo-200 transition-all hover:scale-[1.02] active:scale-95 no-underline group"
-          >
-            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-            <span>一覧に戻る</span>
-          </Link>
-          <h1 className="text-[38px] font-black text-stone-900 font-mincho leading-tight">
+      <header className="admin-page-header">
+        <div className="admin-page-header-title">
+          <div className="w-1.5 h-10 rounded-full bg-gradient-to-b from-[#F24735] to-[#168F7F]" />
+          <h1 className="admin-page-title text-stone-900">
             削除された部員
           </h1>
+        </div>
+        <div className="admin-page-header-actions">
+          <Link
+            to="/admin/members"
+            className="inline-flex h-12 items-center gap-2 rounded-2xl bg-gradient-to-r from-[#F24735] to-[#168F7F] px-3 sm:px-4 text-[12px] font-black text-white shadow-md transition-all hover:brightness-105 active:scale-95 no-underline group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span>一覧に戻る</span>
+          </Link>
         </div>
       </header>
 
       {/* Modern Filter */}
       <div className="relative max-w-md group">
         <div className="absolute left-0 top-1/2 -translate-y-1/2 w-14 h-14 flex items-center justify-center pointer-events-none z-10">
-          <Search className="w-4 h-4 text-stone-500 group-focus-within:text-[#4F5BD5] transition-all duration-300 group-focus-within:scale-110" />
+          <Search className="w-4 h-4 text-stone-500 group-focus-within:text-[#168F7F] transition-all duration-300 group-focus-within:scale-110" />
         </div>
         <input
           type="text"
           placeholder="アーカイブ内を検索..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full h-14 pl-14 pr-6 bg-stone-50 border-2 border-stone-200 focus:border-[#4F5BD5] focus:bg-white rounded-2xl text-[14px] font-bold text-stone-900 focus:outline-none placeholder:text-stone-400 transition-all shadow-sm group-hover:border-stone-300"
+          className="w-full h-14 pl-14 pr-6 bg-stone-50 border-2 border-stone-200 focus:border-[#168F7F] focus:bg-white rounded-2xl text-[14px] font-bold text-stone-900 focus:outline-none placeholder:text-stone-400 transition-all shadow-sm group-hover:border-stone-300"
         />
       </div>
 
@@ -168,7 +171,7 @@ export default function ArchivedMembers() {
                     <div className="flex items-center justify-end gap-3">
                       <button
                         onClick={() => restoreMutation.mutate({ userUuid: mem.id, yearId: selectedYear?.id || (mem.club_memberships?.[0]?.academic_year_id) || '' })}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 bg-stone-900 text-white rounded-xl text-[12px] font-black uppercase tracking-widest hover:bg-[#4F5BD5] transition-all active:scale-95 shadow-lg shadow-stone-200"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 bg-stone-900 text-white rounded-xl text-[12px] font-black uppercase tracking-widest hover:bg-[#168F7F] transition-all active:scale-95 shadow-lg shadow-stone-200"
                         title="リストに復元する"
                       >
                         <RotateCcw className="w-3 h-3" /> 復元

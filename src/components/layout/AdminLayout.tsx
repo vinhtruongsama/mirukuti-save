@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react';
 // 1. React & Routing
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 
 // 2. Third-party Libraries (Icons)
 import {
   LayoutDashboard,
+  Home,
   Users,
   CalendarDays,
   LogOut,
   X,
   Trophy,
-  Home,
   MessageCircle,
   Menu,
   ClipboardList,
@@ -34,9 +34,15 @@ const ADMIN_NAVIGATION = [
 
 export default function AdminLayout() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { signOut, currentUser } = useAuthStore();
   // Default: open on desktop (lg+), closed on mobile
-  const [isSidebarVisible, setIsSidebarVisible] = useState(window.innerWidth >= 1024);
+  const [isSidebarVisible, setIsSidebarVisible] = useState(false);
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/login');
+  };
 
   // Auto-close sidebar when navigating on mobile
   useEffect(() => {
@@ -59,7 +65,7 @@ export default function AdminLayout() {
   });
 
   return (
-    <div className="flex h-screen bg-[#F8F9FA] overflow-hidden font-sans relative">
+    <div className="admin-layout home-grid-surface flex h-screen overflow-hidden font-sans relative text-[#18211F]">
 
       {/* Mobile Sidebar Backdrop Overlay */}
       <AnimatePresence>
@@ -69,7 +75,7 @@ export default function AdminLayout() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsSidebarVisible(false)}
-            className="lg:hidden absolute inset-0 bg-black/20 backdrop-blur-sm z-[15]"
+            className="fixed inset-0 bg-[#18211F]/25 backdrop-blur-sm z-[15]"
           />
         )}
       </AnimatePresence>
@@ -78,24 +84,25 @@ export default function AdminLayout() {
         {/* 1. Refined Sidebar (Synchronized Animation) */}
         <motion.aside
           animate={{
-            width: isSidebarVisible ? 280 : 0,
             opacity: isSidebarVisible ? 1 : 0,
-            x: isSidebarVisible ? 0 : -280
+            x: isSidebarVisible ? 0 : '105%'
           }}
           transition={{ type: "spring", damping: 30, stiffness: 250 }}
-          className="bg-white border-r border-brand-stone-100 flex flex-col shadow-[20px_0_40px_-20px_rgba(0,0,0,0.02)] z-20 shrink-0 overflow-hidden absolute lg:relative h-full"
+            className="home-grid-surface border-l border-[#DDE5E1] flex flex-col bg-[#F7FAF8] shadow-[-20px_0_40px_-20px_rgba(0,0,0,0.05)] z-20 overflow-hidden fixed inset-y-0 right-0 w-[min(82vw,280px)]"
         >
           {/* Close Button (X) */}
           <button
             onClick={() => setIsSidebarVisible(false)}
-            className="absolute top-0 right-0 w-12 h-12 bg-[#FF4D4D] hover:bg-[#FF3333] text-white flex items-center justify-center transition-all z-30 shadow-lg active:scale-90"
+            aria-label="メニューを閉じる"
+            title="メニューを閉じる"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FFF0ED] hover:bg-[#F24735] text-[#F24735] hover:text-white border-2 border-[#F24735] flex items-center justify-center transition-all z-30 shadow-sm active:scale-90"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" strokeWidth={2.5} />
           </button>
 
-          <div className="w-[280px] lg:w-64 flex flex-col h-full flex-1">
+          <div className="w-full flex flex-col h-full flex-1">
             {/* Section 1: Logo */}
-            <div className="p-8 border-b border-brand-stone-50 flex justify-center">
+            <div className="p-6 border-b border-[#DDE5E1] flex justify-center">
               <Link to="/" className="group block transition-all duration-700">
                 <div className="relative group-hover:scale-105 transition-transform duration-700">
                   <img src="/ミルクティ-text.png" alt="ミルクティ-" className="w-full max-w-[160px] h-auto object-contain" />
@@ -104,17 +111,25 @@ export default function AdminLayout() {
             </div>
 
             {/* Section 2: User Identification */}
-            <div className="px-10 py-4 border-b border-brand-stone-50">
+            <div className="px-6 py-4 border-b border-[#DDE5E1]">
               <span className="text-[15px] font-black text-brand-stone-900 tracking-tight block">
                 {currentUser?.full_name || 'System Admin'}
               </span>
-              <span className="text-[9px] font-black text-[#4F5BD5] uppercase tracking-widest block mt-1 opacity-60">
+              <span className="text-[11px] font-black text-[#168F7F] uppercase tracking-widest block mt-1 opacity-80">
                 Administrator Access
               </span>
             </div>
 
             {/* Section 3: Navigation Functions */}
-            <nav className="flex-1 p-6 space-y-2 overflow-y-auto mt-4">
+            <nav className="flex-1 p-4 space-y-2 overflow-y-auto mt-2">
+              <Link
+                to="/"
+                onClick={() => setIsSidebarVisible(false)}
+                className="flex items-center gap-3 rounded-xl border border-[#F24735]/20 bg-white px-4 py-3 category-menu text-[#F24735] transition hover:bg-[#FFF0ED]"
+              >
+                <Home className="w-5 h-5" />
+                <span className="tracking-tight">ホームへ戻る</span>
+              </Link>
               {ADMIN_NAVIGATION.map((item) => {
                 const isActive = pathname === item.to || (item.to !== '/admin' && pathname.startsWith(item.to));
                 const Icon = item.icon;
@@ -123,16 +138,17 @@ export default function AdminLayout() {
                   <Link
                     key={item.name}
                     to={item.to}
-                    className={`flex items-center gap-4 px-5 py-4 rounded-2xl text-[14px] font-black transition-all group ${isActive
-                      ? 'bg-[#4F5BD5] text-white shadow-xl shadow-[#4F5BD5]/20 scale-[1.02]'
-                      : 'text-brand-stone-400 hover:text-brand-stone-900 hover:bg-brand-stone-50'
+                    onClick={() => setIsSidebarVisible(false)}
+                    className={`flex items-center gap-3 px-4 py-3.5 rounded-2xl category-menu transition-all group ${isActive
+                      ? 'bg-[#F24735] text-white shadow-lg shadow-[#F24735]/20'
+                      : 'text-[#68736E] hover:text-[#087C6E] hover:bg-white'
                       }`}
                   >
-                    <Icon className={`w-5 h-5 transition-colors ${isActive ? 'text-white' : 'text-brand-stone-300 group-hover:text-brand-stone-900'}`} />
+                    <Icon className={`w-5 h-5 transition-colors ${isActive ? 'text-white' : 'text-[#168F7F]/70 group-hover:text-[#087C6E]'}`} />
                     <span className="tracking-tight flex-1">{item.name}</span>
                     {/* Unread badge for inquiries */}
                     {item.to === '/admin/inquiries' && (unreadCount ?? 0) > 0 && (
-                      <span className={`min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-black flex items-center justify-center ${isActive ? 'bg-white text-[#4F5BD5]' : 'bg-[#D62976] text-white'
+                      <span className={`min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-black flex items-center justify-center ${isActive ? 'bg-white text-[#F24735]' : 'bg-[#F24735] text-white'
                         }`}>
                         {unreadCount}
                       </span>
@@ -143,12 +159,12 @@ export default function AdminLayout() {
             </nav>
 
             {/* Section 4: Exit */}
-            <div className="p-8 border-t border-brand-stone-50">
+            <div className="p-6 border-t border-[#DDE5E1]">
               <button
-                onClick={() => signOut()}
-                className="w-full h-12 flex items-center justify-center gap-2 text-[10px] font-black tracking-[0.2em] text-rose-500 hover:bg-rose-50 rounded-xl transition-all uppercase border border-rose-100 shadow-sm"
+                onClick={handleSignOut}
+                className="w-full h-11 flex items-center justify-center gap-2 text-[13px] font-bold tracking-wide text-[#F24735] hover:bg-[#FFF0ED] rounded-full transition-all border border-[#F24735]/20 shadow-sm"
               >
-                <LogOut className="w-4 h-4" /> Sign Out
+                <LogOut className="w-4 h-4" /> ログアウト
               </button>
             </div>
           </div>
@@ -158,51 +174,35 @@ export default function AdminLayout() {
         <motion.main
           layout
           transition={{ type: "spring", damping: 30, stiffness: 250 }}
-          className="flex-1 flex flex-col h-full overflow-hidden bg-white md:bg-[#F8F9FA]"
+          className="home-grid-surface flex-1 flex flex-col h-full overflow-hidden"
         >
           {/* 3. Minimalist Top Bar */}
           <motion.header
             layout
-            className="h-16 bg-white border-b border-brand-stone-100 flex items-center justify-between px-6 lg:px-10 shrink-0 z-10 shadow-sm"
+            className="home-grid-surface h-[3.75rem] border-b border-[#DDE5E1] bg-[#F7FAF8]/90 backdrop-blur-xl flex items-center justify-between px-4 sm:h-[4.5rem] sm:px-6 lg:px-8 shrink-0 z-10 shadow-sm"
           >
             {/* Left: Modern Home Navigation & Brand Context */}
             <div className="flex items-center gap-2 sm:gap-4">
-              {/* Hamburger menu button for sidebar (visible on all screens) */}
-              <button
-                onClick={() => setIsSidebarVisible(!isSidebarVisible)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#D62976]/10 border border-[#D62976]/20 text-[#D62976] hover:bg-[#D62976] hover:text-white hover:border-[#D62976] hover:shadow-[0_10px_24px_-10px_rgba(214,41,118,0.6)] transition-all active:scale-90"
-                title="メニューを開く"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
-
-              <Link
-                to="/"
-                className="group relative flex items-center justify-center"
-                title="Go to Homepage"
-              >
-                {/* Premium Glow Effect on Hover */}
-                <div className="absolute inset-0 bg-[#4F5BD5] opacity-0 blur-xl group-hover:opacity-20 transition-all duration-700 rounded-full" />
-
-                <div className="relative w-10 h-10 rounded-2xl bg-[#4F5BD5]/5 border border-[#4F5BD5]/10 flex items-center justify-center transition-all duration-500 group-hover:bg-[#4F5BD5] group-hover:border-transparent group-hover:scale-110 group-hover:shadow-[0_12px_24px_-8px_rgba(79,91,213,0.4)] group-active:scale-90">
-                  <Home className="w-5 h-5 text-[#4F5BD5] group-hover:text-white transition-all duration-500 group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]" />
-                </div>
+              <Link to="/" className="flex min-w-0 items-center gap-1" aria-label="ミルクティ ホーム">
+                <img src="/ミルクティ-text.png" alt="福祉ボランティア部『ミルクティ』" className="h-9 w-auto object-contain sm:h-12" />
+                <img src="/logo.png" alt="" className="h-8 w-auto object-contain sm:h-10" />
               </Link>
-
-              <div className="h-6 w-[1px] bg-brand-stone-100 hidden sm:block mx-1" />
 
             </div>
 
             {/* Right: Year Selector */}
             <div className="flex items-center group">
-              <div className="scale-y-90 origin-right">
+              <div className="hidden scale-y-90 origin-right sm:block">
                 <YearSelector variant="light" />
               </div>
+              <button type="button" onClick={() => setIsSidebarVisible(true)} aria-label="Open menu" title="Menu" className="ml-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#F24735] bg-[#FFF0ED] text-[#F24735] shadow-sm transition hover:bg-[#F24735] hover:text-white sm:h-10 sm:w-10">
+                <Menu className="h-4 w-4" strokeWidth={2.5} />
+              </button>
             </div>
           </motion.header>
 
           {/* 4. Page Content with Viewport Management */}
-          <div className="flex-1 overflow-auto p-3 sm:p-6 md:p-8 lg:p-10 scrollbar-thin scrollbar-thumb-brand-stone-100">
+          <div className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 scrollbar-thin scrollbar-thumb-[#168F7F]/20">
             <div className="max-w-7xl mx-auto">
               <Outlet />
             </div>

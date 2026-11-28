@@ -42,8 +42,8 @@ export default function ActivityDeleteConfirmModal({ isOpen, onClose, onConfirm,
             {/* Content */}
             <div className="px-10 py-12 text-center space-y-10">
               <div className="space-y-4">
-                <h3 className="text-gray-900 text-xl font-black leading-tight px-2 font-serif">
-                  「<span className="text-[#D62976]">{title}</span>」を<br />
+                <h3 className="admin-section-title text-gray-900 leading-tight px-2 font-serif">
+                  「<span className="text-[#F24735]">{title}</span>」を<br />
                   完全に削除しますか？
                 </h3>
                 <p className="text-[11px] font-bold text-gray-700 leading-relaxed max-w-[200px] mx-auto">
@@ -54,13 +54,13 @@ export default function ActivityDeleteConfirmModal({ isOpen, onClose, onConfirm,
               <div className="flex items-center gap-3">
                 <button
                   onClick={onClose}
-                  className="flex-1 py-3.5 text-[#4F5BD5] hover:bg-[#4F5BD5]/5 rounded-2xl font-black text-[13px] uppercase tracking-widest transition-all active:scale-95"
+                  className="flex-1 py-3.5 text-[#168F7F] hover:bg-[#168F7F]/5 rounded-2xl font-black text-[13px] uppercase tracking-widest transition-all active:scale-95"
                 >
                   キャンセル
                 </button>
                 <button
                   onClick={() => { onConfirm(); onClose(); }}
-                  className="flex-[1.5] py-3.5 bg-[#D62976] hover:bg-[#c1256a] text-white rounded-2xl font-black text-[13px] shadow-lg shadow-rose-200 transition-all active:scale-95 tracking-widest uppercase"
+                  className="flex-[1.5] py-3.5 bg-[#F24735] hover:bg-[#c1256a] text-white rounded-2xl font-black text-[13px] shadow-lg shadow-rose-200 transition-all active:scale-95 tracking-widest uppercase"
                 >
                   削除
                 </button>

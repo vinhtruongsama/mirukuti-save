@@ -72,9 +72,9 @@ function RegistrationCancelConfirmModal({
             initial={{ scale: 0.96, opacity: 0, y: 18 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 18 }}
-            className="relative w-full max-w-md overflow-hidden rounded-[2.5rem] border border-rose-100 bg-white shadow-[0_40px_100px_rgba(214,41,118,0.18)]"
+            className="relative w-full max-w-md overflow-hidden rounded-[2.5rem] border border-rose-100 bg-white shadow-[0_40px_100px_rgba(242,71,53,0.18)]"
           >
-            <div className="bg-gradient-to-r from-rose-500 to-[#D62976] px-8 py-6 text-white">
+            <div className="bg-gradient-to-r from-rose-500 to-[#F24735] px-8 py-6 text-white">
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20">
                 <AlertTriangle className="h-6 w-6" />
               </div>
@@ -83,7 +83,7 @@ function RegistrationCancelConfirmModal({
 
             <div className="space-y-8 px-8 py-9 text-center">
               <div className="space-y-3">
-                <h3 className="text-xl font-black leading-tight text-stone-900">
+                <h3 className="admin-section-title leading-tight text-stone-900">
                   「{memberName}」を
                   <br />
                   参加者一覧から削除しますか？
@@ -106,7 +106,7 @@ function RegistrationCancelConfirmModal({
                   type="button"
                   onClick={onConfirm}
                   disabled={isSubmitting}
-                  className="flex-[1.25] rounded-2xl bg-[#D62976] py-3.5 text-[13px] font-black uppercase tracking-widest text-white shadow-lg shadow-rose-200 transition-all hover:brightness-110 active:scale-95 disabled:opacity-60"
+                  className="flex-[1.25] rounded-2xl bg-[#F24735] py-3.5 text-[13px] font-black uppercase tracking-widest text-white shadow-lg shadow-rose-200 transition-all hover:brightness-110 active:scale-95 disabled:opacity-60"
                 >
                   {isSubmitting ? '処理中...' : '削除を実行'}
                 </button>
@@ -269,8 +269,8 @@ function RegistrationItem({ reg, activityId, currentSessionIdx, sessions }: { re
         isSubmitting={removeRegistrationMutation.isPending}
       />
 
-      <div className="bg-white border border-stone-100 rounded-[2rem] p-5 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(79,91,213,0.08)] hover:border-indigo-100 transition-all duration-500 group relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-1 h-full bg-[#4F5BD5] opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div className="bg-white border border-stone-100 rounded-[2rem] p-5 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(22,143,127,0.08)] hover:border-teal-100 transition-all duration-500 group relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-1 h-full bg-[#168F7F] opacity-0 group-hover:opacity-100 transition-opacity" />
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
 
         {/* User Info Section */}
@@ -278,13 +278,13 @@ function RegistrationItem({ reg, activityId, currentSessionIdx, sessions }: { re
 
           <div className="flex-1 min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <h3 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight uppercase leading-none">
+              <h3 className="admin-section-title text-[#0f172a] tracking-tight uppercase leading-none">
                 {reg.users ? (reg.users.full_name_kana || reg.users.full_name) : '退会済みユーザー'}
               </h3>
 
               <div className="flex items-center gap-2">
                 {reg.users?.mssv && (
-                  <span className="text-[10px] font-bold tracking-wider text-indigo-500 bg-indigo-50/50 px-2.5 py-1 rounded-lg border border-indigo-100">
+                  <span className="text-[10px] font-bold tracking-wider text-teal-500 bg-teal-50/50 px-2.5 py-1 rounded-lg border border-teal-100">
                     {reg.users.mssv}
                   </span>
                 )}
@@ -299,7 +299,7 @@ function RegistrationItem({ reg, activityId, currentSessionIdx, sessions }: { re
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-gray-400">
               {/* Sessions */}
               {Array.isArray(reg.selected_sessions) && reg.selected_sessions.length > 0 && (
-                <div className="flex items-center gap-1.5 bg-indigo-50/30 px-3 py-1.5 rounded-xl border border-[#4F5BD5]/20">
+                <div className="flex items-center gap-1.5 bg-teal-50/30 px-3 py-1.5 rounded-xl border border-[#168F7F]/20">
                   <div className="flex items-center gap-1 flex-wrap">
                     {Array.from(new Set(reg.selected_sessions.map((sIdx: number) => {
                       const s = sessions?.[sIdx];
@@ -308,7 +308,7 @@ function RegistrationItem({ reg, activityId, currentSessionIdx, sessions }: { re
                       const timeStr = s.end_time ? `${s.start_time}-${s.end_time}` : `${s.start_time} ~`;
                       return `${dateStr} ${timeStr}`;
                     }))).map((sessionStr: any, idx, arr) => (
-                      <span key={idx} className="text-[10px] font-black text-[#4F5BD5] uppercase tracking-tighter">
+                      <span key={idx} className="text-[10px] font-black text-[#168F7F] uppercase tracking-tighter">
                         {sessionStr}{idx < arr.length - 1 ? ' ・ ' : ''}
                       </span>
                     ))}
@@ -340,8 +340,8 @@ function RegistrationItem({ reg, activityId, currentSessionIdx, sessions }: { re
                 type="button"
                 onClick={() => setShowAnswers((prev) => !prev)}
                 className={`mt-3 inline-flex items-center gap-1 text-left transition-all ${showAnswers
-                  ? 'text-[#4F5BD5]'
-                  : 'text-stone-500 hover:text-[#4F5BD5]'
+                  ? 'text-[#168F7F]'
+                  : 'text-stone-500 hover:text-[#168F7F]'
                   }`}
               >
                 <div className="min-w-0">
@@ -401,11 +401,11 @@ function RegistrationItem({ reg, activityId, currentSessionIdx, sessions }: { re
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <div className="mt-4 pt-4 border-t border-indigo-50">
-              <div className="space-y-2 rounded-2xl border border-indigo-100 bg-indigo-50/30 p-3">
+            <div className="mt-4 pt-4 border-t border-teal-50">
+              <div className="space-y-2 rounded-2xl border border-teal-100 bg-teal-50/30 p-3">
                 {reg.registration_answers.map((item: any, idx: number) => (
                   <div key={idx} className="space-y-1">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-[#4F5BD5]">{item.question || `Question ${idx + 1}`}</p>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-[#168F7F]">{item.question || `Question ${idx + 1}`}</p>
                     <p className="whitespace-pre-wrap text-[12px] font-bold leading-relaxed text-stone-700">{formatActivityAnswerValue(item.answer)}</p>
                   </div>
                 ))}
@@ -424,13 +424,13 @@ function RegistrationItem({ reg, activityId, currentSessionIdx, sessions }: { re
             <div className="mt-4 pt-4 border-t border-gray-50 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">メモ</span>
-                {isSavingNote && <Loader2 className="w-3 h-3 animate-spin text-[#4F5BD5]" />}
+                {isSavingNote && <Loader2 className="w-3 h-3 animate-spin text-[#168F7F]" />}
               </div>
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="メモを記入"
-                className="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl p-4 text-sm font-bold text-[#0f172a] focus:bg-white focus:border-[#4F5BD5]/20 outline-none transition-all placeholder:text-gray-300 resize-none h-20"
+                className="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl p-4 text-sm font-bold text-[#0f172a] focus:bg-white focus:border-[#168F7F]/20 outline-none transition-all placeholder:text-gray-300 resize-none h-20"
               />
             </div>
           </motion.div>
@@ -967,7 +967,7 @@ export default function ActivityRegistrations() {
   if (actLoading || regLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-40 gap-4">
-        <Loader2 className="w-10 h-10 text-[#4F5BD5] animate-spin" />
+        <Loader2 className="w-10 h-10 text-[#168F7F] animate-spin" />
         <p className="text-[9px] font-black text-gray-400 uppercase tracking-[0.3em]">データを同期中...</p>
       </div>
     );
@@ -979,7 +979,7 @@ export default function ActivityRegistrations() {
       <div className="flex items-center justify-start">
         <Link
           to="/admin/activities"
-          className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#4F5BD5] to-[#7B61FF] px-4 py-2.5 text-[12px] font-black text-white shadow-md shadow-indigo-200 transition-all hover:scale-[1.02] active:scale-95 no-underline"
+          className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#168F7F] to-[#087C6E] px-4 py-2.5 text-[12px] font-black text-white shadow-md shadow-teal-200 transition-all hover:scale-[1.02] active:scale-95 no-underline"
         >
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           <span>一覧に戻る</span>
@@ -988,21 +988,21 @@ export default function ActivityRegistrations() {
 
       {/* Standalone Activity Heading */}
       <div className="relative py-1">
-        <div className="absolute -left-10 top-0 w-40 h-40 bg-gradient-to-br from-[#D62976]/5 to-[#4F5BD5]/5 blur-3xl rounded-full -z-10" />
-        <h1 className="text-[1.5rem] sm:text-4xl md:text-5xl font-black text-[#0f172a] tracking-tight transition-all duration-500">
+        <div className="absolute -left-10 top-0 w-40 h-40 bg-gradient-to-br from-[#F24735]/5 to-[#168F7F]/5 blur-3xl rounded-full -z-10" />
+        <h1 className="admin-page-title text-stone-900 tracking-tight transition-all duration-500">
           {activity?.title}
         </h1>
         <div className="mt-2 flex items-center gap-2">
-          <div className="h-1 w-10 sm:w-14 bg-gradient-to-r from-[#D62976] to-transparent rounded-full" />
+          <div className="h-1 w-10 sm:w-14 bg-gradient-to-r from-[#F24735] to-transparent rounded-full" />
         </div>
       </div>
 
       {/* Control Bar with Gradient Border */}
       <div className="space-y-3">
-        <div className="rounded-[1.4rem] border border-[#d9dcff] bg-white shadow-sm">
+        <div className="rounded-[1.4rem] border border-[#B1DED2] bg-white shadow-sm">
           <div className="bg-white overflow-hidden rounded-[1.35rem] px-3 py-2 sm:px-4 sm:py-3">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 w-4 h-4 -translate-y-1/2 text-[#4F5BD5]" />
+              <Search className="absolute left-3 top-1/2 w-4 h-4 -translate-y-1/2 text-[#168F7F]" />
               <input
                 type="text"
                 placeholder="氏名・学籍番号で検索"
@@ -1016,7 +1016,7 @@ export default function ActivityRegistrations() {
 
         <button
           onClick={() => setIsExportModalOpen(true)}
-          className="flex w-fit min-w-[158px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#19b57a] to-[#0f9f6e] px-4 py-2.5 text-[12px] font-black text-white shadow-md shadow-emerald-200 transition-all hover:brightness-105 active:scale-95"
+          className="flex w-fit min-w-[158px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F24735] to-[#168F7F] px-4 py-2.5 text-[12px] font-black text-white shadow-md shadow-rose-200 transition-all hover:brightness-105 active:scale-95"
         >
           <Download className="h-4 w-4" /> Excelエクスポート
         </button>
@@ -1030,7 +1030,7 @@ export default function ActivityRegistrations() {
               </div>
               <button
                 onClick={() => setIsExportModalOpen(true)}
-                className="hidden shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#06c755] px-3.5 py-2.5 text-[12px] font-black text-white shadow-md shadow-emerald-200 transition-all hover:brightness-105 active:scale-95"
+                className="hidden shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#168F7F] px-3.5 py-2.5 text-[12px] font-black text-white shadow-md shadow-teal-200 transition-all hover:brightness-105 active:scale-95"
               >
                 <Download className="h-4 w-4" /> Excelエクスポート
               </button>
@@ -1043,10 +1043,10 @@ export default function ActivityRegistrations() {
               disabled={activity.sessions.length <= 1}
             >
               <Select.Trigger
-                className="flex items-center justify-between w-full px-4 py-3 bg-white border border-stone-200 hover:border-indigo-200 rounded-2xl text-sm font-bold text-stone-900 shadow-sm transition-all outline-none"
+                className="flex items-center justify-between w-full px-4 py-3 bg-white border border-stone-200 hover:border-teal-200 rounded-2xl text-sm font-bold text-stone-900 shadow-sm transition-all outline-none"
               >
                 <div className="flex items-center gap-2.5">
-                  <Calendar className="w-4 h-4 text-[#4F5BD5]" />
+                  <Calendar className="w-4 h-4 text-[#168F7F]" />
                   <Select.Value>
                     {selectedSessionIdx === null
                       ? `すべて (${registrations?.length || 0}人)`
@@ -1076,13 +1076,13 @@ export default function ActivityRegistrations() {
                     {activity.sessions.length > 1 && (
                       <Select.Item
                         value="all"
-                        className="relative flex items-center pl-10 pr-4 py-3 rounded-xl text-sm font-medium text-stone-700 outline-none cursor-pointer hover:bg-indigo-50 hover:text-[#4F5BD5] focus:bg-indigo-50 data-[state=checked]:font-bold data-[state=checked]:text-[#4F5BD5] data-[state=checked]:bg-indigo-50/50 transition-colors"
+                        className="relative flex items-center pl-10 pr-4 py-3 rounded-xl text-sm font-medium text-stone-700 outline-none cursor-pointer hover:bg-teal-50 hover:text-[#168F7F] focus:bg-teal-50 data-[state=checked]:font-bold data-[state=checked]:text-[#168F7F] data-[state=checked]:bg-teal-50/50 transition-colors"
                       >
                         <Select.ItemText>
                           すべて ({registrations?.length || 0}人)
                         </Select.ItemText>
                         <Select.ItemIndicator className="absolute left-3.5 flex items-center">
-                          <Check className="w-4 h-4 text-[#4F5BD5]" />
+                          <Check className="w-4 h-4 text-[#168F7F]" />
                         </Select.ItemIndicator>
                       </Select.Item>
                     )}
@@ -1100,7 +1100,7 @@ export default function ActivityRegistrations() {
                           className={`relative flex items-center pl-10 pr-4 py-3 rounded-xl text-sm font-medium outline-none cursor-pointer transition-colors ${
                             isFull 
                               ? 'text-rose-500 hover:bg-rose-50 hover:text-rose-600 focus:bg-rose-50 data-[state=checked]:bg-rose-50 data-[state=checked]:text-rose-600' 
-                              : 'text-stone-700 hover:bg-indigo-50 hover:text-[#4F5BD5] focus:bg-indigo-50 data-[state=checked]:bg-indigo-50/50 data-[state=checked]:text-[#4F5BD5]'
+                              : 'text-stone-700 hover:bg-teal-50 hover:text-[#168F7F] focus:bg-teal-50 data-[state=checked]:bg-teal-50/50 data-[state=checked]:text-[#168F7F]'
                           } data-[state=checked]:font-bold`}
                         >
                           <Select.ItemText>
@@ -1116,7 +1116,7 @@ export default function ActivityRegistrations() {
                             </span>
                           </Select.ItemText>
                           <Select.ItemIndicator className="absolute left-3.5 flex items-center">
-                            <Check className="w-4 h-4 text-[#4F5BD5]" />
+                            <Check className="w-4 h-4 text-[#168F7F]" />
                           </Select.ItemIndicator>
                         </Select.Item>
                       );

@@ -37,10 +37,10 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Meiryo', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Inter', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
-        noto: ['Noto Sans JP', 'sans-serif'],
-        inter: ['Inter', 'sans-serif'],
+        sans: ['Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Meiryo', 'sans-serif'],
+        serif: ['Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Meiryo', 'sans-serif'],
+        noto: ['Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Meiryo', 'sans-serif'],
+        inter: ['Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Meiryo', 'sans-serif'],
       }
     },
   },

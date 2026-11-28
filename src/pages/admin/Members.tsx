@@ -592,9 +592,9 @@ export default function Members() {
     switch (validYear) {
       case 0: return { bg: 'bg-stone-50', text: 'text-stone-400', border: 'border-stone-100', label: '卒業生' };
       case 1: return { bg: 'bg-[#06C755]/10', text: 'text-[#06C755]', border: 'border-[#06C755]/20', label: '１年生' }; // LINE Green
-      case 2: return { bg: 'bg-[#4F5BD5]/10', text: 'text-[#4F5BD5]', border: 'border-[#4F5BD5]/20', label: '２年生' }; // Blue
+      case 2: return { bg: 'bg-[#168F7F]/10', text: 'text-[#168F7F]', border: 'border-[#168F7F]/20', label: '２年生' }; // Blue
       case 3: return { bg: 'bg-rose-500/10', text: 'text-rose-500', border: 'border-rose-500/20', label: '３年生' }; // Red
-      case 4: return { bg: 'bg-purple-500/10', text: 'text-purple-500', border: 'border-purple-500/20', label: '４年生' }; // Purple
+      case 4: return { bg: 'bg-teal-500/10', text: 'text-teal-500', border: 'border-teal-500/20', label: '４年生' }; // Purple
       default: return { bg: 'bg-stone-50', text: 'text-stone-500', border: 'border-stone-100', label: `${validYear}年生` };
     }
   };
@@ -602,11 +602,11 @@ export default function Members() {
   return (
     <div className="min-h-full flex flex-col space-y-8 lg:space-y-12">
       {/* 1. PRESTIGIOUS HEADER (App-Style Optimized) */}
-      <header className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 lg:gap-8 shrink-0 px-2 lg:px-0">
-        <div className="flex flex-row items-center justify-between w-full lg:w-auto">
-          <div className="w-1.5 h-12 mr-4 rounded-full bg-gradient-to-b from-[#D62976] to-[#4F5BD5] mt-1 hidden sm:block" />
+      <header className="admin-page-header shrink-0">
+        <div className="admin-page-header-title">
+          <div className="w-1.5 h-10 rounded-full bg-gradient-to-b from-[#F24735] to-[#168F7F]" />
           <div className="flex flex-col">
-            <h1 className="text-[32px] lg:text-[48px] font-black text-stone-900 tracking-tighter leading-none mb-1 lg:mb-2 text-glow">部員一覧表</h1>
+            <h1 className="admin-page-title text-stone-900 tracking-tighter">部員一覧表</h1>
             <div className="flex items-center gap-2 text-[10px] lg:text-[12px] font-black uppercase tracking-[0.4em]">
 
             </div>
@@ -614,14 +614,14 @@ export default function Members() {
         </div>
 
         {/* TOP LEVEL ACTIONS */}
-        <div className="w-full lg:w-auto flex flex-wrap items-center justify-end gap-3 lg:gap-4 order-last lg:order-none mt-4 lg:mt-0">
+        <div className="admin-page-header-actions">
           {canEditMembers && (
             <>
               {/* TOOLS DROPDOWN */}
               <div className="relative" ref={toolsDropdownRef}>
                 <button
                   onClick={() => setIsToolsDropdownOpen(!isToolsDropdownOpen)}
-                  className="h-12 lg:h-14 px-6 lg:px-8 bg-white border border-stone-200 hover:border-stone-950 text-stone-800 rounded-2xl lg:rounded-[1.8rem] text-[12px] lg:text-[13px] font-black shadow-sm transition-all duration-300 hover:shadow-md active:scale-95 flex items-center justify-center gap-2 group"
+                  className="h-12 px-3 sm:px-4 lg:px-8 bg-white border border-stone-200 hover:border-stone-950 text-stone-800 rounded-2xl lg:rounded-[1.8rem] text-[12px] lg:text-[13px] font-black shadow-sm transition-all duration-300 hover:shadow-md active:scale-95 flex items-center justify-center gap-2 group"
                 >
                   <Wrench size={16} className="text-stone-600 group-hover:rotate-45 transition-transform duration-300" />
                   <span>ツール</span>
@@ -635,9 +635,9 @@ export default function Members() {
                         setIsToolsDropdownOpen(false);
                         setIsMailModalOpen(true);
                       }}
-                      className="w-full px-5 py-3 text-left text-[12px] lg:text-[13px] font-bold text-stone-700 hover:text-[#D62976] hover:bg-pink-50/50 transition-colors flex items-center gap-3"
+                      className="w-full px-5 py-3 text-left text-[12px] lg:text-[13px] font-bold text-stone-700 hover:text-[#F24735] hover:bg-rose-50/50 transition-colors flex items-center gap-3"
                     >
-                      <Mail size={16} className="text-[#D62976]" />
+                      <Mail size={16} className="text-[#F24735]" />
                       <span>メール送信</span>
                     </button>
 
@@ -646,9 +646,9 @@ export default function Members() {
                         setIsToolsDropdownOpen(false);
                         setIsExportModalOpen(true);
                       }}
-                      className="w-full px-5 py-3 text-left text-[12px] lg:text-[13px] font-bold text-stone-700 hover:text-[#4F5BD5] hover:bg-indigo-50/50 transition-colors flex items-center gap-3"
+                      className="w-full px-5 py-3 text-left text-[12px] lg:text-[13px] font-bold text-stone-700 hover:text-[#168F7F] hover:bg-teal-50/50 transition-colors flex items-center gap-3"
                     >
-                      <Download size={16} className="text-[#4F5BD5]" />
+                      <Download size={16} className="text-[#168F7F]" />
                       <span>EXCEL</span>
                     </button>
 
@@ -679,7 +679,7 @@ export default function Members() {
 
               <button
                 onClick={() => { setSelectedMember({ users: {}, role: 'member', university_year: 1 }); }}
-                className="h-12 lg:h-14 px-6 lg:px-10 bg-[#4F5BD5] text-white rounded-2xl lg:rounded-[1.8rem] text-[12px] lg:text-[13px] font-black shadow-lg shadow-[#4F5BD5]/20 hover:bg-[#3d4bb5] transition-all active:scale-95 flex items-center justify-center gap-2"
+                className="h-12 px-3 sm:px-4 lg:px-10 bg-[#168F7F] text-white rounded-2xl lg:rounded-[1.8rem] text-[12px] lg:text-[13px] font-black shadow-lg shadow-[#168F7F]/20 hover:bg-[#087C6E] transition-all active:scale-95 flex items-center justify-center gap-2"
               >
                 <UserPlus size={18} />
                 <span>登録</span>
@@ -740,14 +740,14 @@ export default function Members() {
           {/* Debounced Search Input */}
           <div className="relative flex-1 group">
             <div className="absolute left-0 top-1/2 -translate-y-1/2 w-14 h-14 flex items-center justify-center pointer-events-none z-10">
-              <Search className="w-5 h-5 text-stone-500 group-focus-within:text-[#D62976] transition-all duration-300 group-focus-within:scale-110" />
+              <Search className="w-5 h-5 text-stone-500 group-focus-within:text-[#F24735] transition-all duration-300 group-focus-within:scale-110" />
             </div>
             <input
               type="text"
               placeholder="名前、フリガナ、学籍番号で検索..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-14 lg:h-16 pl-14 pr-10 bg-stone-50 border-2 border-stone-400 focus:border-[#D62976] focus:bg-white rounded-3xl text-[14px] lg:text-[15px] font-bold text-stone-900 focus:outline-none placeholder:text-stone-400 transition-all shadow-sm"
+              className="w-full h-14 lg:h-16 pl-14 pr-10 bg-stone-50 border-2 border-stone-400 focus:border-[#F24735] focus:bg-white rounded-3xl text-[14px] lg:text-[15px] font-bold text-stone-900 focus:outline-none placeholder:text-stone-400 transition-all shadow-sm"
             />
           </div>
 
@@ -762,7 +762,7 @@ export default function Members() {
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="h-11 bg-white border border-stone-200 rounded-2xl px-4 text-[13px] font-bold text-stone-600 focus:ring-2 focus:ring-[#4F5BD5]/20 transition-all outline-none"
+              className="h-11 bg-white border border-stone-200 rounded-2xl px-4 text-[13px] font-bold text-stone-600 focus:ring-2 focus:ring-[#168F7F]/20 transition-all outline-none"
             >
               <option value="all">全ての役割</option>
               <option value="president">部長</option>
@@ -775,7 +775,7 @@ export default function Members() {
             <select
               value={gradeFilter}
               onChange={(e) => setGradeFilter(e.target.value)}
-              className="h-11 bg-white border border-stone-200 rounded-2xl px-4 text-[13px] font-bold text-stone-600 focus:ring-2 focus:ring-[#4F5BD5]/20 transition-all outline-none"
+              className="h-11 bg-white border border-stone-200 rounded-2xl px-4 text-[13px] font-bold text-stone-600 focus:ring-2 focus:ring-[#168F7F]/20 transition-all outline-none"
             >
               <option value="all">全学年</option>
               <option value="1">1年生</option>
@@ -788,11 +788,11 @@ export default function Members() {
             <button
               onClick={() => setOnlyNewFilter(!onlyNewFilter)}
               className={`h-11 px-5 rounded-2xl text-[13px] font-black transition-all border flex items-center gap-2 ${onlyNewFilter
-                ? 'bg-[#D62976] text-white border-[#D62976] shadow-lg'
-                : 'bg-white text-stone-600 border-stone-200 hover:border-[#D62976]/40'
+                ? 'bg-[#F24735] text-white border-[#F24735] shadow-lg'
+                : 'bg-white text-stone-600 border-stone-200 hover:border-[#F24735]/40'
                 }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${onlyNewFilter ? 'bg-white animate-ping' : 'bg-[#D62976]'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${onlyNewFilter ? 'bg-white animate-ping' : 'bg-[#F24735]'}`} />
               <span>新規メンバーのみ</span>
             </button>
 
@@ -842,7 +842,7 @@ export default function Members() {
                               <div className="flex items-center gap-5">
                                 <div className="min-w-0 flex items-center gap-3">
                                   {isNewlyAdded(mem.users) && (
-                                    <span className="shrink-0 px-2.5 py-0.5 bg-gradient-to-r from-[#D62976] to-[#4F5BD5] text-white text-[8px] font-black rounded-full shadow-[0_4px_10px_rgba(214,41,118,0.3)] animate-bounce-subtle">
+                                    <span className="shrink-0 px-2.5 py-0.5 bg-gradient-to-r from-[#F24735] to-[#168F7F] text-white text-[8px] font-black rounded-full shadow-[0_4px_10px_rgba(242,71,53,0.3)] animate-bounce-subtle">
                                       NEW
                                     </span>
                                   )}
@@ -856,14 +856,14 @@ export default function Members() {
                             <td className={`px-8 ${isCompact ? 'py-4 text-[14px]' : 'py-8 text-[16px]'}`}>
                               <div className="font-extrabold text-stone-800 mb-1 flex items-center gap-2">{mem.users?.mssv || '無'}</div>
                               {isFullDisclosure && mem.users?.university_email && (
-                                <div className="text-[10px] font-black text-[#4F5BD5] opacity-50 truncate max-w-[150px]">{mem.users.university_email}</div>
+                                <div className="text-[10px] font-black text-[#168F7F] opacity-50 truncate max-w-[150px]">{mem.users.university_email}</div>
                               )}
                             </td>
                             <td className={`px-8 ${isCompact ? 'py-4' : 'py-8'}`}>
-                              <span className={`px-4 py-1.5 rounded-lg border-2 text-[10px] lg:text-[11px] font-black uppercase tracking-widest transition-all ${mem.role === 'president' ? 'bg-[#D62976]/5 text-[#D62976] border-[#D62976]/10' :
-                                mem.role === 'vice_president' ? 'bg-[#4F5BD5]/5 text-[#4F5BD5] border-[#4F5BD5]/10' :
+                              <span className={`px-4 py-1.5 rounded-lg border-2 text-[10px] lg:text-[11px] font-black uppercase tracking-widest transition-all ${mem.role === 'president' ? 'bg-[#F24735]/5 text-[#F24735] border-[#F24735]/10' :
+                                mem.role === 'vice_president' ? 'bg-[#168F7F]/5 text-[#168F7F] border-[#168F7F]/10' :
                                   mem.role === 'treasurer' ? 'bg-emerald-500/5 text-emerald-600 border-emerald-500/10' :
-                                    mem.role === 'executive' ? 'bg-indigo-500/5 text-indigo-600 border-indigo-500/10' :
+                                    mem.role === 'executive' ? 'bg-teal-500/5 text-teal-600 border-teal-500/10' :
                                       mem.role === 'alumni' ? 'bg-stone-50 text-stone-400 border-stone-100' :
                                         'bg-amber-400/5 text-amber-600 border-amber-400/10'
                                 }`}>
@@ -898,7 +898,7 @@ export default function Members() {
           <div className="lg:hidden flex-1 overflow-y-auto space-y-4 px-1 py-4">
             {isLoading ? (
               <div className="flex flex-col items-center justify-center py-48 gap-4">
-                <div className="w-12 h-12 border-4 border-[#4F5BD5]/20 border-t-[#4F5BD5] rounded-full animate-spin" />
+                <div className="w-12 h-12 border-4 border-[#168F7F]/20 border-t-[#168F7F] rounded-full animate-spin" />
                 <span className="text-sm font-black text-stone-300 uppercase tracking-[0.4em]">メンバーを読み込み中...</span>
               </div>
             ) : isError ? (
@@ -931,7 +931,7 @@ export default function Members() {
                                 {mem.users?.full_name_kana || mem.users?.full_name}
                               </span>
                               {isNewlyAdded(mem.users) && (
-                                <span className="px-2 py-0.5 bg-[#D62976] text-white text-[8px] font-black rounded-md animate-pulse">NEW</span>
+                                <span className="px-2 py-0.5 bg-[#F24735] text-white text-[8px] font-black rounded-md animate-pulse">NEW</span>
                               )}
                             </div>
                             {mem.users?.full_name_kana && (
@@ -950,8 +950,8 @@ export default function Members() {
                         </div>
 
                         <div className="flex flex-col items-end gap-2 shrink-0">
-                          <span className={`px-4 py-1.5 rounded-xl border-2 text-[9px] font-black uppercase tracking-widest ${mem.role === 'president' ? 'bg-[#D62976]/5 text-[#D62976] border-[#D62976]/10' :
-                            mem.role === 'vice_president' ? 'bg-[#4F5BD5]/5 text-[#4F5BD5] border-[#4F5BD5]/10' :
+                          <span className={`px-4 py-1.5 rounded-xl border-2 text-[9px] font-black uppercase tracking-widest ${mem.role === 'president' ? 'bg-[#F24735]/5 text-[#F24735] border-[#F24735]/10' :
+                            mem.role === 'vice_president' ? 'bg-[#168F7F]/5 text-[#168F7F] border-[#168F7F]/10' :
                               'bg-stone-50 text-stone-400 border-stone-100'
                             }`}>
                             {mem.role === 'president' ? '部長' : mem.role === 'vice_president' ? '副部長' : mem.role === 'treasurer' ? '会計' : mem.role === 'executive' ? '幹部' : mem.role === 'alumni' ? '卒業生' : '部員'}
@@ -976,7 +976,7 @@ export default function Members() {
             <div className="px-6 lg:px-10 py-8 lg:py-10 bg-white border-t border-stone-50 flex flex-col sm:flex-row items-center justify-between gap-6 lg:gap-8 shrink-0">
               <div className="text-[12px] lg:text-[14px] font-black text-stone-400 uppercase tracking-[0.2em] flex items-center justify-center sm:justify-start gap-3 lg:gap-4 w-full sm:w-auto text-center">
                 <span className="hidden xs:block w-8 h-px bg-stone-100" />
-                <span>Page <span className="text-[#4F5BD5] border-b-2 border-indigo-100">{currentPage}</span> of <span className="text-stone-900">{totalPages}</span></span>
+                <span>Page <span className="text-[#168F7F] border-b-2 border-teal-100">{currentPage}</span> of <span className="text-stone-900">{totalPages}</span></span>
               </div>
 
               <div className="flex items-center justify-center sm:justify-end gap-5 w-full sm:w-auto">

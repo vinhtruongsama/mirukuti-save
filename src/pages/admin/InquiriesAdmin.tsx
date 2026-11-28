@@ -75,16 +75,16 @@ export default function InquiriesAdmin() {
   return (
     <div className="space-y-6 sm:space-y-10 pb-20">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 px-4 sm:px-0">
-        <div className="relative">
-          <div className="absolute -left-4 sm: -left-5 top-0 w-1.5 h-full bg-gradient-to-b from-[#4F5BD5] to-[#D62976] rounded-full" />
-          <h1 className="text-xl sm:text-4xl font-black text-stone-900 tracking-tighter uppercase leading-none">問い合わせ管理</h1>
+      <div className="admin-page-header">
+        <div className="admin-page-header-title">
+          <div className="w-1.5 h-10 rounded-full bg-gradient-to-b from-[#F24735] to-[#168F7F]" />
+          <h1 className="admin-page-title text-stone-900 tracking-tighter uppercase">問い合わせ管理</h1>
         </div>
 
         {unreadCount > 0 && (
-          <div className="flex items-center gap-2 px-5 py-3 bg-[#4F5BD5]/10 rounded-2xl border border-[#4F5BD5]/20">
-            <div className="w-2 h-2 bg-[#4F5BD5] rounded-full animate-pulse" />
-            <span className="text-[13px] font-black text-[#4F5BD5] uppercase tracking-widest">
+          <div className="flex items-center gap-2 px-5 py-3 bg-[#168F7F]/10 rounded-2xl border border-[#168F7F]/20">
+            <div className="w-2 h-2 bg-[#168F7F] rounded-full animate-pulse" />
+            <span className="text-[13px] font-black text-[#168F7F] uppercase tracking-widest">
               未読 {unreadCount}件
             </span>
           </div>
@@ -100,7 +100,7 @@ export default function InquiriesAdmin() {
       >
         {isLoading ? (
           <div className="flex justify-center py-20">
-            <Loader2 className="w-10 h-10 text-[#4F5BD5] animate-spin opacity-20" />
+            <Loader2 className="w-10 h-10 text-[#168F7F] animate-spin opacity-20" />
           </div>
         ) : !inquiries || inquiries.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-4 py-20 opacity-30">
@@ -159,7 +159,7 @@ export default function InquiriesAdmin() {
                       )}
 
                     {/* Message */}
-                    <p className="text-[13px] sm:text-[14px] text-stone-600 font-medium leading-relaxed whitespace-pre-wrap break-words mb-3 sm:mb-4">
+                    <p className="admin-page-copy text-stone-600 whitespace-pre-wrap break-words mb-3 sm:mb-4">
                       {inquiry.message}
                     </p>
 
@@ -169,11 +169,11 @@ export default function InquiriesAdmin() {
                         <>
                           <div
                             onClick={(e) => handleCopy(e, inquiry.user.university_email, '大学メール')}
-                            className="flex flex-col xs:flex-row xs:items-center gap-2 px-3 py-2 sm:py-1.5 bg-indigo-50 border border-indigo-100 rounded-xl shadow-sm w-fit hover:bg-indigo-100/50 hover:border-indigo-200 transition-all active:scale-95 group/info cursor-pointer"
+                            className="flex flex-col xs:flex-row xs:items-center gap-2 px-3 py-2 sm:py-1.5 bg-teal-50 border border-teal-100 rounded-xl shadow-sm w-fit hover:bg-teal-100/50 hover:border-teal-200 transition-all active:scale-95 group/info cursor-pointer"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <Mail className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
-                              <span className="text-[12px] font-black text-indigo-700 truncate">{inquiry.user.university_email}</span>
+                              <Mail className="w-3.5 h-3.5 text-teal-500 shrink-0" />
+                              <span className="text-[12px] font-black text-teal-700 truncate">{inquiry.user.university_email}</span>
                             </div>
                           </div>
                           {inquiry.user.line_nickname ? (

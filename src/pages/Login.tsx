@@ -128,26 +128,7 @@ export default function Login() {
   };
 
   return (
-    <div className="relative min-h-dvh w-screen overflow-hidden flex flex-col bg-[#F8F9FA] select-none">
-      {/* Background Layer */}
-      <div className="fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-tr from-white to-stone-100/50" />
-
-        {/* Sky image with safe loading */}
-        <img
-          src="/sky-login.jpg"
-          alt=""
-          className="w-full h-full object-cover opacity-40 blur-[2px]"
-          onError={(e) => (e.currentTarget.style.display = 'none')}
-        />
-
-        {/* Ambient Blobs */}
-        <div className="absolute inset-0 z-1 overflow-hidden pointer-events-none opacity-20">
-          <div className="absolute -top-[10%] -right-[10%] w-[60%] h-[60%] bg-[#4F5BD5] rounded-full blur-[140px] animate-pulse" style={{ animationDuration: '8s' }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45%] h-[45%] bg-[#D62976] rounded-full blur-[120px]" />
-          <div className="absolute -bottom-[10%] -left-[10%] w-[60%] h-[60%] bg-[#FEDA75] rounded-full blur-[140px] animate-pulse" style={{ animationDuration: '10s' }} />
-        </div>
-      </div>
+    <div className="home-grid-surface relative min-h-dvh w-screen overflow-hidden flex flex-col select-none">
 
       <div className="absolute top-6 lg:top-10 left-0 right-0 z-50 flex justify-center lg:justify-start lg:pl-12">
         <Link to="/" className="flex items-center gap-4 group active:scale-95 transition-all">

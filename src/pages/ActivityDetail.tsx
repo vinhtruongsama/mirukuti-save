@@ -17,6 +17,34 @@ import { cn } from '../lib/utils';
 import { renderTextWithEmoji } from '../lib/renderTextWithEmoji';
 import type { Survey } from '../types/survey';
 
+const getValidDate = (value: unknown): Date | null => {
+  if (typeof value !== 'string' && typeof value !== 'number' && !(value instanceof Date)) return null;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+
+const safeFormatDate = (value: unknown, pattern: string) => {
+  const date = getValidDate(value);
+  return date ? format(date, pattern, { locale: jaLocale }) : '未設定';
+};
+
+const isPastDate = (value: unknown) => {
+  const date = getValidDate(value);
+  return date ? isPast(date) : false;
+};
+
+const getDisplayDescription = (value: unknown) => {
+  if (typeof value !== 'string') return '';
+  const description = value.trim();
+  const contentHeading = /活動内容\s*[:：]?\s*/u.exec(description);
+
+  if (!contentHeading || !/(活動日|開催日時|場所|定員)/u.test(description.slice(0, contentHeading.index))) {
+    return description;
+  }
+
+  return description.slice(contentHeading.index + contentHeading[0].length).trim();
+};
+
 export default function ActivityDetail() {
   const { id } = useParams();
   const queryClient = useQueryClient();
@@ -44,12 +72,15 @@ export default function ActivityDetail() {
       const registeredCount = data.registered_count || 0;
       const sessionCounts = occupancy || {};
 
+      const sessions = Array.isArray(data.sessions)
+        ? data.sessions.filter((item: unknown) => !!item && typeof item === 'object')
+        : [];
       const isClosed =
         data.status === 'closed' ||
-        isPast(new Date(data.registration_deadline)) ||
+        isPastDate(data.registration_deadline) ||
         (data.capacity && registeredCount >= data.capacity);
 
-      return { ...data, registeredCount, sessionCounts, isClosed };
+      return { ...data, sessions, registeredCount, sessionCounts, isClosed };
     },
     enabled: !!id,
   });
@@ -92,7 +123,11 @@ export default function ActivityDetail() {
   const [showScheduleWarning, setShowScheduleWarning] = useState(false);
   const [showQuestionWarning, setShowQuestionWarning] = useState(false);
 
-  const activeSessions = myRegistration?.selected_sessions || selectedSessions;
+  useEffect(() => {
+    if (selectedSessions.length > 0) setShowScheduleWarning(false);
+  }, [selectedSessions]);
+
+  const activeSessions = Array.isArray(myRegistration?.selected_sessions) ? myRegistration.selected_sessions : selectedSessions;
 
   const toggleSession = (idx: number) => {
     if (myRegistration) return;
@@ -152,7 +187,7 @@ export default function ActivityDetail() {
         for (const sIdx of selectedSessions) {
           const session = activity.sessions[sIdx];
           if (session?.capacity && (latestCounts[sIdx] || 0) >= session.capacity) {
-            throw new Error(`「${format(new Date(session.date), "MM/dd")} ${session.start_time}」の枠は既に満員です。選択を解除してください。`);
+            throw new Error(`「${safeFormatDate(session.date, "MM/dd")} ${session.start_time}」の枠は既に満員です。選択を解除してください。`);
           }
         }
       }
@@ -215,6 +250,8 @@ export default function ActivityDetail() {
     );
   }
 
+  const activityDescription = getDisplayDescription(activity.description);
+
   const handleRegister = () => {
     if (activity.sessions?.length > 0 && selectedSessions.length === 0) {
       setShowScheduleWarning(true);
@@ -231,11 +268,6 @@ export default function ActivityDetail() {
     registerMutation.mutate();
     toast.info('申し込みを処理中...');
   };
-
-  // Reset warning when user starts selecting
-  useEffect(() => {
-    if (selectedSessions.length > 0) setShowScheduleWarning(false);
-  }, [selectedSessions]);
 
   const setTextAnswer = (idx: number, value: string) => {
     setRegistrationAnswers((prev) => ({ ...prev, [String(idx)]: value }));
@@ -291,76 +323,48 @@ export default function ActivityDetail() {
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-serif text-gray-900 leading-[1.1] tracking-tighter mb-8 sm:mb-12 break-words">
+          <h1 className="article-title text-gray-900 tracking-tighter mb-8 sm:mb-12 break-words">
             {activity.title}
           </h1>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-6 mb-6">
-            <div className="p-8 bg-gray-50/50 rounded-[2.5rem] border border-gray-400 flex flex-col gap-4 group hover:bg-white hover:shadow-xl transition-all duration-500">
-              <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-indigo-500 shadow-sm transition-transform group-hover:scale-110">
-                <Clock className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1.5">開催日時</p>
-                <p className="text-xl sm:text-2xl font-serif text-gray-900">{format(new Date(activity.date), "d/M (E)", { locale: jaLocale })}</p>
-              </div>
+          <div className="mt-6 mb-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+            <div className="min-w-0 rounded-2xl border border-[#DDE5E1] bg-[#F7FAF8] p-4 sm:p-5">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#168F7F] shadow-sm"><Clock className="h-5 w-5" /></div>
+              <p className="text-xs font-bold text-[#78837E]">開催日時</p>
+              <p className="mt-1 break-words text-base font-bold text-[#18211F]">{safeFormatDate(activity.date, "d/M (E)")}</p>
             </div>
-
-            <div className="p-8 bg-gray-50/50 rounded-[2.5rem] border border-gray-400 flex flex-col gap-4 group hover:bg-white hover:shadow-xl transition-all duration-500">
-              <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-emerald-500 shadow-sm transition-transform group-hover:scale-110">
-                <Users className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1.5">定員</p>
-                <p className="text-2xl font-serif text-gray-900">{activity.capacity ? `${activity.capacity}名` : '制限なし'}</p>
-              </div>
+            <div className="min-w-0 rounded-2xl border border-[#DDE5E1] bg-[#F7FAF8] p-4 sm:p-5">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#168F7F] shadow-sm"><Users className="h-5 w-5" /></div>
+              <p className="text-xs font-bold text-[#78837E]">定員</p>
+              <p className="mt-1 break-words text-base font-bold text-[#18211F]">{activity.capacity ? `${activity.capacity}名` : '制限なし'}</p>
             </div>
-
-            <div className="p-8 bg-gray-50/50 rounded-[2.5rem] border border-gray-400 flex flex-col gap-4 group hover:bg-white hover:shadow-xl transition-all duration-500">
-              <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-rose-500 shadow-sm transition-transform group-hover:scale-110">
-                <AlertCircle className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1.5">募集終了</p>
-                <p className="text-xl sm:text-2xl font-serif text-gray-900">
-                  <span className={cn(isPast(new Date(activity.registration_deadline)) && "line-through opacity-30")}>
-                    {format(new Date(activity.registration_deadline), "d/M (E)", { locale: jaLocale })}
-                  </span>
+            <div className="min-w-0 rounded-2xl border border-[#DDE5E1] bg-[#F7FAF8] p-4 sm:p-5">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#F24735] shadow-sm"><AlertCircle className="h-5 w-5" /></div>
+              <p className="text-xs font-bold text-[#78837E]">募集締切</p>
+              <p className={cn("mt-1 break-words text-base font-bold text-[#18211F]", isPastDate(activity.registration_deadline) && "line-through opacity-40")}>
+                {safeFormatDate(activity.registration_deadline, "d/M (E)")}
+              </p>
+            </div>
+            <div className="min-w-0 rounded-2xl border border-[#DDE5E1] bg-[#F7FAF8] p-4 sm:p-5">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#168F7F] shadow-sm"><MapPin className="h-5 w-5" /></div>
+              <p className="text-xs font-bold text-[#78837E]">開催場所</p>
+              <p className="mt-1 break-words text-base font-bold text-[#18211F]">{activity.location || '未設定'}</p>
+            </div>
+            {activity.cancellation_deadline && (
+              <div className="min-w-0 rounded-2xl border border-amber-100 bg-amber-50/60 p-4 sm:p-5">
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-amber-500 shadow-sm"><Edit2 className="h-5 w-5" /></div>
+                <p className="text-xs font-bold text-amber-700/70">取消・変更期限</p>
+                <p className={cn("mt-1 break-words text-base font-bold text-[#18211F]", isPastDate(activity.cancellation_deadline) && "text-rose-400 line-through")}>
+                  {safeFormatDate(activity.cancellation_deadline, "yyyy/MM/dd HH:mm")}
                 </p>
               </div>
-            </div>
+            )}
           </div>
 
-          <div className="p-5 sm:p-8 bg-gray-50/50 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-100 flex items-center gap-4 sm:gap-6 mb-6 group hover:bg-white hover:shadow-xl transition-all duration-500">
-            <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-indigo-500 shadow-sm group-hover:bg-indigo-500 group-hover:text-white transition-all">
-              <MapPin className="w-7 h-7" />
-            </div>
-            <div>
-              <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1">開催場所</p>
-              <p className="text-2xl font-black text-gray-900 uppercase tracking-tight">{activity.location}</p>
-            </div>
-          </div>
-
-          {activity.cancellation_deadline && (
-            <div className="p-8 bg-amber-50/30 rounded-[2.5rem] border border-amber-100/50 flex items-center gap-6 mb-12 group hover:bg-white hover:shadow-xl transition-all duration-500">
-              <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-amber-500 shadow-sm group-hover:bg-amber-500 group-hover:text-white transition-all">
-                <Edit2 className="w-7 h-7" />
-              </div>
-              <div>
-                <p className="text-[11px] font-black text-amber-600/60 uppercase tracking-widest mb-1">取消・変更期限</p>
-                <p className="text-2xl font-black text-gray-900 uppercase tracking-tight">
-                  <span className={cn(isPast(new Date(activity.cancellation_deadline)) && "text-rose-500/50")}>
-                    {format(new Date(activity.cancellation_deadline), "yyyy/MM/dd HH:mm")}
-                  </span>
-                </p>
-              </div>
-            </div>
-          )}
-
-          <div className="mb-12 sm:mb-20">
-            <div className="p-5 sm:p-8 md:p-12 border-2 border-stone-600 rounded-[2rem] sm:rounded-[2.5rem] bg-gray-50/50 shadow-sm">
-              <p className="text-xl text-gray-500 leading-[1.8] font-medium whitespace-pre-wrap max-w-3xl">
-                {renderTextWithEmoji(activity.description || '活動の詳細情報はありません。')}
+          <div className="mb-8 sm:mb-12">
+            <div className="rounded-2xl border border-[#DDE5E1] bg-white p-4 sm:p-6">
+              <p className="article-body max-w-3xl whitespace-pre-wrap text-[#53605A]">
+                {renderTextWithEmoji(activityDescription || '活動の詳細情報はありません。')}
               </p>
             </div>
           </div>
@@ -379,6 +383,7 @@ export default function ActivityDetail() {
               </div>
               <Link
                 to={`/surveys/${activitySurveys[0].id}`}
+                state={{ returnTo: `/activities/${id}` }}
                 className="h-14 px-8 rounded-2xl bg-[#D62976] text-white font-black text-[12px] tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-pink-200 active:scale-95 transition-all"
               >
                 <Sparkles className="w-4 h-4" />
@@ -435,7 +440,7 @@ export default function ActivityDetail() {
 
                       <div className="relative z-10 flex-1">
                         <p className="text-xl font-black uppercase tracking-tight mb-0.5">
-                          {format(new Date(session.date), "MM/dd (EEE)", { locale: jaLocale })}
+                          {safeFormatDate(session.date, "MM/dd (EEE)")}
                         </p>
                         <div className="flex items-center gap-3">
                           <p className={cn("text-base font-medium", isSelected ? "text-indigo-600/60" : "text-gray-500")}>
@@ -649,10 +654,10 @@ export default function ActivityDetail() {
                 <div className="flex flex-col items-center gap-4 w-full">
                   <button
                     onClick={() => cancelMutation.mutate()}
-                    disabled={cancelMutation.isPending || (activity.cancellation_deadline && isPast(new Date(activity.cancellation_deadline)))}
+                    disabled={cancelMutation.isPending || (activity.cancellation_deadline && isPastDate(activity.cancellation_deadline))}
                     className={cn(
                       "group flex items-center gap-2 px-8 py-3 rounded-xl text-[12px] font-black uppercase tracking-widest transition-all",
-                      (activity.cancellation_deadline && isPast(new Date(activity.cancellation_deadline)))
+                      (activity.cancellation_deadline && isPastDate(activity.cancellation_deadline))
                         ? "text-stone-300 cursor-not-allowed"
                         : "text-stone-400 hover:text-rose-500 hover:bg-rose-50"
                     )}
@@ -667,7 +672,7 @@ export default function ActivityDetail() {
                     )}
                   </button>
 
-                  {activity.cancellation_deadline && isPast(new Date(activity.cancellation_deadline)) && (
+                  {activity.cancellation_deadline && isPastDate(activity.cancellation_deadline) && (
                     <motion.p
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}

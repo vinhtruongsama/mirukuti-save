@@ -122,14 +122,14 @@ export default function Dashboard() {
         const user = Array.isArray(log.users) ? log.users[0] : log.users;
 
         const logMap: Record<string, { label: string; icon: any; color: string; type: string }> = {
-          'profile_update': { label: 'が個人情報を更新しました', icon: Users, color: 'text-[#4F5BD5]', type: 'profile' },
+          'profile_update': { label: 'が個人情報を更新しました', icon: Users, color: 'text-[#168F7F]', type: 'profile' },
           'registration_new': { label: 'が新しく活動に登録しました', icon: CalendarDays, color: 'text-emerald-500', type: 'registration' },
           'registration_update': { label: 'が活動申込を更新しました', icon: CheckCircle2, color: 'text-amber-500', type: 'update' },
           'registration_delete': { label: 'が活動をキャンセルしました', icon: XCircle, color: 'text-rose-500', type: 'cancellation' },
           'member_archive': { label: 'をアーカイブしました', icon: XCircle, color: 'text-rose-600', type: 'archive' },
           'member_unarchive': { label: 'を復元しました', icon: CheckCircle2, color: 'text-emerald-600', type: 'unarchive' },
-          'role_update': { label: 'の役職を更新しました', icon: BarChart3, color: 'text-indigo-600', type: 'role' },
-          'member_new': { label: 'が新しく入部しました', icon: UserPlus, color: 'text-[#4F5BD5]', type: 'new_member' },
+          'role_update': { label: 'の役職を更新しました', icon: BarChart3, color: 'text-teal-600', type: 'role' },
+          'member_new': { label: 'が新しく入部しました', icon: UserPlus, color: 'text-[#168F7F]', type: 'new_member' },
           'membership_update': { label: 'の会員情報を更新しました', icon: Shield, color: 'text-stone-500', type: 'membership' }
         };
 
@@ -194,10 +194,12 @@ export default function Dashboard() {
   return (
     <div className="space-y-12 pb-20">
       {/* 1. Header with Consolidated Stats */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pt-4">
-        <div className="relative">
-          <div className="absolute -left-5 top-0 w-1.5 h-full bg-gradient-to-b from-[#4F5BD5] to-[#D62976] rounded-full" />
-          <h1 className="text-4xl font-black text-brand-stone-900 tracking-tighter">アクティビティ履歴</h1>
+      <div className="space-y-4">
+        <div className="admin-page-header">
+          <div className="admin-page-header-title">
+            <div className="w-1.5 h-10 rounded-full bg-gradient-to-b from-[#F24735] to-[#168F7F]" />
+            <h1 className="admin-page-title text-brand-stone-900 tracking-tighter">アクティビティ履歴</h1>
+          </div>
         </div>
 
         <div className="flex items-center gap-1">
@@ -209,8 +211,8 @@ export default function Dashboard() {
           ) : (
             <>
               <div className="group bg-white hover:bg-brand-stone-900  py-4 px-6 rounded-[2rem] border border-brand-stone-100 shadow-sm transition-all duration-500 flex items-center gap-5 hover:scale-[1.05] hover:shadow-xl hover:shadow-brand-stone-200/50">
-                <div className="w-10 h-10 rounded-xl bg-[#4F5BD5]/5 group-hover:bg-white/10 flex items-center justify-center transition-colors">
-                  <Users className="w-5 h-5 text-[#4F5BD5] group-hover:text-white" />
+                <div className="w-10 h-10 rounded-xl bg-[#168F7F]/5 group-hover:bg-white/10 flex items-center justify-center transition-colors">
+                  <Users className="w-5 h-5 text-[#168F7F] group-hover:text-white" />
                 </div>
                 <div>
                   <p className="text-[14px] font-black group-hover:text-white/50 text-brand-stone-700 uppercase tracking-widest mb-0.5">部員総数</p>
@@ -233,15 +235,15 @@ export default function Dashboard() {
       </div>
 
       {/* 2. Management Activity Feed Content */}
-      <div className="w-full bg-white border border-brand-stone-100 rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-brand-stone-200/10">
+      <div className="w-full p-8 md:p-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 flex-1">
-            <h2 className="text-3xl font-black text-stone-900 tracking-tighter shrink-0">活動の履歴</h2>
+            <h2 className="admin-section-title text-stone-900 tracking-tighter shrink-0">活動の履歴</h2>
 
             {/* 🔍 Premium Search Input */}
             <div className="relative flex-1 max-w-md group">
               <div className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center pointer-events-none z-10">
-                <Search className="w-4 h-4 text-stone-500 group-focus-within:text-[#4F5BD5] transition-all duration-300 group-focus-within:scale-110" />
+                <Search className="w-4 h-4 text-stone-500 group-focus-within:text-[#168F7F] transition-all duration-300 group-focus-within:scale-110" />
               </div>
               <input
                 type="text"
@@ -251,7 +253,7 @@ export default function Dashboard() {
                   setLogSearch(e.target.value);
                   setDisplayLimit(30);
                 }}
-                className="w-full pl-12 pr-12 py-4 bg-stone-50 border-2 border-stone-200 rounded-2xl text-[14px] font-bold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#4F5BD5] focus:ring-4 focus:ring-[#4F5BD5]/10 focus:outline-none transition-all duration-300 shadow-sm group-hover:border-stone-300"
+                className="w-full pl-12 pr-12 py-4 bg-stone-50 border-2 border-stone-200 rounded-2xl text-[14px] font-bold text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#168F7F] focus:ring-4 focus:ring-[#168F7F]/10 focus:outline-none transition-all duration-300 shadow-sm group-hover:border-stone-300"
               />
               <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-1.5 pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity duration-300">
                 <span className="text-[10px] font-black text-stone-400 bg-stone-100 px-1.5 py-0.5 rounded border border-stone-200">ESC</span>
@@ -272,7 +274,7 @@ export default function Dashboard() {
 
         {isActivityLoading ? (
           <div className="w-full flex flex-col items-center justify-center gap-4 py-20">
-            <Loader2 className="w-10 h-10 text-[#4F5BD5] animate-spin opacity-20" />
+            <Loader2 className="w-10 h-10 text-[#168F7F] animate-spin opacity-20" />
           </div>
         ) : !activityFeed || activityFeed.length === 0 ? (
           <div className="w-full flex flex-col items-center justify-center gap-4 py-20 opacity-30">
@@ -295,7 +297,7 @@ export default function Dashboard() {
                 <div key={date} className="relative space-y-4">
                   {/* Normal Date Header (No longer sticky to avoid overlapping) */}
                   <div className="py-4 px-2 mb-4 border-b border-stone-100">
-                    <h3 className="text-[20px] font-black text-stone-900 font-serif tracking-tighter">
+                    <h3 className="admin-section-title text-stone-900 font-serif tracking-tighter">
                       {date}
                     </h3>
                   </div>
@@ -327,7 +329,7 @@ export default function Dashboard() {
                           <div className="flex-1 min-w-0 pt-0.5">
                             <div className="flex flex-col gap-1">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[14px] font-black text-[#4F5BD5] truncate">
+                                <span className="text-[14px] font-black text-[#168F7F] truncate">
                                   {item.user}
                                 </span>
                                 <span className="sm:hidden text-[10px] font-bold text-stone-400 tabular-nums">
@@ -378,7 +380,7 @@ export default function Dashboard() {
                                 {item.summary && (
                                   <>
                                     <span className="text-stone-300">/</span>
-                                    <span className="text-indigo-600 font-black">{item.summary}</span>
+                                    <span className="text-teal-600 font-black">{item.summary}</span>
                                   </>
                                 )}
                               </div>
@@ -429,8 +431,8 @@ export default function Dashboard() {
               </div>
 
               <div>
-                <h3 className="text-2xl font-black text-stone-900 tracking-tight">履歴をクリア</h3>
-                <p className="text-stone-500 mt-2">どの履歴を削除しますか？<br />この操作は取り消せません。</p>
+                <h3 className="admin-section-title text-stone-900 tracking-tight">履歴をクリア</h3>
+                <p className="admin-page-copy text-stone-500 mt-2">どの履歴を削除しますか？<br />この操作は取り消せません。</p>
               </div>
 
               <div className="w-full grid grid-cols-1 gap-3">
@@ -443,15 +445,15 @@ export default function Dashboard() {
                     key={option.id}
                     onClick={() => setClearType(option.id as any)}
                     className={`flex items-center gap-4 p-5 rounded-2xl border-2 text-left transition-all ${clearType === option.id
-                      ? 'border-indigo-600 bg-indigo-50/30'
+                      ? 'border-teal-600 bg-teal-50/30'
                       : 'border-stone-100 hover:border-stone-200'
                       }`}
                   >
-                    <div className={`p-3 rounded-xl ${clearType === option.id ? 'bg-indigo-600' : 'bg-stone-100'}`}>
+                    <div className={`p-3 rounded-xl ${clearType === option.id ? 'bg-teal-600' : 'bg-stone-100'}`}>
                       <Calendar className={`w-5 h-5 ${clearType === option.id ? 'text-white' : 'text-stone-400'}`} />
                     </div>
                     <div>
-                      <h4 className={`font-black text-[15px] ${clearType === option.id ? 'text-indigo-900' : 'text-stone-900'}`}>{option.title}</h4>
+                      <h4 className={`font-black text-[15px] ${clearType === option.id ? 'text-teal-900' : 'text-stone-900'}`}>{option.title}</h4>
                       <p className="text-xs text-stone-400 font-medium">{option.desc}</p>
                     </div>
                   </button>

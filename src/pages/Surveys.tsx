@@ -131,26 +131,22 @@ export default function Surveys() {
   }, [eligibleSurveys, responseMap, searchTerm]);
 
   return (
-    <div className="min-h-screen bg-[#fafafb] relative overflow-hidden selection:bg-pink-100 selection:text-pink-900">
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[55%] h-[55%] bg-[#D62976]/[0.035] blur-[150px] rounded-full" />
-        <div className="absolute bottom-[-12%] right-[-10%] w-[60%] h-[60%] bg-[#4F5BD5]/[0.035] blur-[150px] rounded-full" />
-      </div>
+    <div className="home-grid-surface min-h-screen relative overflow-hidden selection:bg-[#F24735]/10 selection:text-[#A92D22]">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-28 relative z-10">
-        <div className="mb-10">
-          <div className="relative flex items-center min-h-[56px] pl-7">
-            <div className="absolute left-[10px] sm:left-0 top-1/2 -translate-y-1/2 w-1 h-12 bg-gradient-to-b from-[#4F5BD5] to-[#D62976] rounded-full" />
-            <h1 className="text-3xl md:text-3xl px-4 font-black text-brand-stone-900 tracking-tighter leading-none">フォーム</h1>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-8 pb-28 relative z-10">
+        <div className="mb-8">
+          <div className="relative flex items-center pl-3">
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-7 md:h-12 bg-gradient-to-b from-[#F24735] to-[#168F7F] rounded-full" />
+            <h1 className="text-2xl sm:text-3xl md:text-5xl mb-2 px-3 font-black text-brand-stone-900 tracking-tighter leading-tight">フォーム</h1>
           </div>
         </div>
 
         <AnimatePresence mode="popLayout">
-          <section className="rounded-[2rem] border border-stone-200 bg-white shadow-lg shadow-stone-200/30 overflow-hidden">
+          <section className="overflow-hidden rounded-[2rem] border border-transparent bg-transparent shadow-none">
             <div className="border-b border-stone-200 px-4 py-3 md:px-6 md:py-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex gap-1 overflow-x-auto">
-                  <button className="h-10 px-4 rounded-t-xl border-b-2 border-[#0f8b8d] text-stone-900 font-black text-[13px] whitespace-nowrap">
+                  <button className="category-menu h-10 px-4 rounded-t-xl border-b-2 border-[#168F7F] text-stone-900 whitespace-nowrap">
                     すべて
                   </button>
                 </div>
@@ -161,7 +157,7 @@ export default function Surveys() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="キーワードで絞り込み"
-                    className="h-11 w-full rounded-xl border border-stone-200 bg-white pl-10 pr-4 text-[14px] font-medium text-stone-800 outline-none transition focus:border-[#0f8b8d]"
+                    className="h-11 w-full rounded-xl border border-stone-200 bg-white pl-10 pr-4 text-[14px] font-medium text-stone-800 outline-none transition focus:border-[#168F7F]"
                   />
                 </div>
               </div>
@@ -170,7 +166,7 @@ export default function Surveys() {
             <div className="p-4 md:p-6">
               {isLoading ? (
                 <div className="py-24 flex justify-center">
-                  <Loader2 className="w-7 h-7 animate-spin text-[#0f8b8d]" />
+                  <Loader2 className="w-7 h-7 animate-spin text-[#168F7F]" />
                 </div>
               ) : surveyItems.length > 0 ? (
                 <motion.div layout className="grid gap-4 grid-cols-2 lg:grid-cols-5">
@@ -228,7 +224,7 @@ export default function Surveys() {
                         <div className="mt-auto pt-3">
                           <Link
                             to={`/surveys/${item.survey.id}`}
-                            className="h-9 w-full rounded-xl bg-gradient-to-r from-[#D62976] to-[#6C5CE7] px-3 sm:px-4 text-[12px] sm:text-[13px] font-black text-white shadow-[0_10px_24px_-12px_rgba(108,92,231,0.7)] inline-flex items-center justify-center gap-2"
+                            className="h-9 w-full rounded-xl bg-gradient-to-r from-[#F24735] to-[#168F7F] px-3 sm:px-4 text-[12px] sm:text-[13px] font-black text-white shadow-[0_10px_24px_-12px_rgba(22,143,127,0.45)] inline-flex items-center justify-center gap-2"
                           >
                             <Sparkles className="w-4 h-4" />
                             回答する
@@ -240,7 +236,7 @@ export default function Surveys() {
                   ))}
                 </motion.div>
               ) : (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-[1.75rem] border border-dashed border-stone-200 bg-stone-50/60 py-20 text-center">
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-[1.75rem] border border-dashed border-stone-200 bg-transparent py-20 text-center">
                   <p className="text-stone-300 font-black tracking-widest text-[12px]">まだアンケートがありません</p>
                 </motion.div>
               )}

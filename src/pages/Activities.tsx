@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import { Search, Calendar, MapPin, Users, Info, ArrowRight, X, Clock, AlertCircle, Loader2, CheckCircle2, ClipboardList, Sparkles } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Search, Calendar, MapPin, Users, Info, ArrowRight, X, Clock, AlertCircle, Loader2, CheckCircle2, ClipboardList, Sparkles, LayoutGrid, List } from 'lucide-react';
 import { format, isPast } from 'date-fns';
 import { ja as jaLocale } from 'date-fns/locale';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -21,11 +21,13 @@ import { renderTextWithEmoji } from '../lib/renderTextWithEmoji';
 
 export default function Activities() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { currentUser, memberships } = useAuthStore();
   const { selectedYear } = useAppStore();
 
   const [searchTerm, setSearchTerm] = useState('');
   const [filterMode, setFilterMode] = useState<'ALL' | 'OPEN' | 'CLOSED'>('ALL');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedActivity, setSelectedActivity] = useState<any | null>(null);
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [selectedSessions, setSelectedSessions] = useState<number[]>([]);
@@ -33,6 +35,10 @@ export default function Activities() {
   const [showScheduleWarning, setShowScheduleWarning] = useState(false);
   const [showQuestionWarning, setShowQuestionWarning] = useState(false);
   const [isSurveyCenterOpen, setIsSurveyCenterOpen] = useState(false);
+  const openSurvey = (surveyId: string) => {
+    const returnTo = `${location.pathname}${location.search}${location.hash}`;
+    navigate(`/surveys/${surveyId}`, { state: { returnTo } });
+  };
 
   const toggleSession = (idx: number) => {
     setSelectedSessions(prev =>
@@ -362,23 +368,17 @@ export default function Activities() {
   }, [activities, selectedYear, filterMode, searchTerm]);
 
   return (
-    <div className="min-h-screen bg-[#fafafb] relative overflow-hidden selection:bg-brand-emerald-100 selection:text-brand-emerald-900">
-      {/* Premium Modern Background Accents */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#4F5BD5]/[0.03] blur-[150px] rounded-full animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-[#D62976]/[0.03] blur-[150px] rounded-full" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.01] mix-blend-overlay" />
-      </div>
+    <div className="home-grid-surface min-h-screen relative overflow-hidden selection:bg-emerald-100 selection:text-emerald-900">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-8 relative z-10">
         <div className="mb-8 space-y-5">
           <div className="flex items-center justify-between gap-3">
             <div className="relative flex items-center pl-3">
-              <div className="absolute left-0 top-1/2 w-1 h-7 md:h-12 -translate-y-1/2 bg-gradient-to-b from-[#4F5BD5] to-[#D62976] rounded-full" />
-              <h1 className="text-3xl md:text-5xl font-black text-brand-stone-900 mb-2 tracking-tighter">ボランティア活動</h1>
+              <div className="absolute left-0 top-1/2 w-1 h-7 md:h-12 -translate-y-1/2 bg-gradient-to-b from-[#F24735] to-[#168F7F] rounded-full" />
+              <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-brand-stone-900 mb-2 tracking-tighter">ボランティア活動</h1>
             </div>
 
-            <div className="flex shrink-0 justify-end">
+            <div className="hidden shrink-0 justify-end sm:flex">
               <div className="bg-white/80 backdrop-blur-xl px-1 md:px-5 py-2 md:py-4 rounded-[1.2rem] md:rounded-[1.75rem] border border-white shadow-[0_8px_28px_rgba(0,0,0,0.09)] flex flex-col items-center gap-2 md:gap-3 group hover:scale-[1.02] transition-all duration-500 w-fit text-center">
                 <div className="w-9 h-9 md:w-11 md:h-11 rounded-lg bg-gradient-to-br from-[#4F5BD5]/10 to-[#D62976]/10 flex items-center justify-center shrink-0">
                   <Calendar className="w-5 h-5 md:w-6 md:h-6 text-[#4F5BD5]" />
@@ -398,10 +398,10 @@ export default function Activities() {
             {/* Minimalist Search Area */}
             <div className="relative flex-1 max-w-2xl group w-full">
               {/* Sync with Admin Glow Effect */}
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-[#D62976]/10 to-[#4F5BD5]/10 rounded-[1.75rem] blur opacity-0 group-hover:opacity-100 transition duration-500 -z-10" />
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-[#F24735]/10 to-[#168F7F]/10 rounded-[1.75rem] blur opacity-0 group-hover:opacity-100 transition duration-500 -z-10" />
 
-              <div className="relative flex items-center bg-white border-2 border-gray-300 rounded-[1.75rem] p-1 shadow-sm transition-all duration-300 group-focus-within:border-[#4F5BD5]/50 group-focus-within:shadow-[0_15px_35px_-5px_rgba(79,91,213,0.15)] overflow-hidden">
-                <Search className="ml-4 w-4 h-4 text-gray-400 transition-colors group-focus-within:text-[#4F5BD5]" />
+              <div className="relative flex items-center bg-white border-2 border-gray-300 rounded-[1.75rem] p-1 shadow-sm transition-all duration-300 group-focus-within:border-[#168F7F]/50 group-focus-within:shadow-[0_15px_35px_-5px_rgba(22,143,127,0.15)] overflow-hidden">
+                <Search className="ml-4 w-4 h-4 text-gray-400 transition-colors group-focus-within:text-[#168F7F]" />
                 <input
                   type="text"
                   placeholder="活動名・場所を検索..."
@@ -413,7 +413,8 @@ export default function Activities() {
             </div>
 
             {/* Streamlined Filter Pills */}
-            <div className="flex items-center justify-end gap-1 bg-white/50 backdrop-blur-md p-1 rounded-[1rem] border border-brand-stone-200 shadow-xs overflow-x-auto scrollbar-hide shrink-0">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-1 items-center justify-start gap-1 bg-white/65 backdrop-blur-md p-1 rounded-[1rem] border border-brand-stone-200 shadow-xs overflow-x-auto scrollbar-hide">
               {[
                 { id: 'ALL', label: 'すべて' },
                 { id: 'OPEN', label: '募集中' },
@@ -422,8 +423,8 @@ export default function Activities() {
                 <button
                   key={filter.id}
                   onClick={() => setFilterMode(filter.id as any)}
-                  className={`px-5 py-2 rounded-[0.8rem] font-black text-[15px] tracking-[0.08em] transition-all duration-500 whitespace-nowrap ${filterMode === filter.id
-                    ? 'bg-white text-[#4F5BD5] shadow-[0_8px_20px_-3px_rgba(79,91,213,0.15)] scale-[1.02] border border-[#4F5BD5]/5'
+                  className={`category-menu px-3 sm:px-5 py-2 rounded-[0.8rem] tracking-[0.04em] sm:tracking-[0.08em] transition-all duration-300 whitespace-nowrap ${filterMode === filter.id
+                    ? 'bg-white text-[#F24735] shadow-[0_6px_16px_-3px_rgba(242,71,53,0.15)] border border-[#F24735]/10'
                     : 'text-stone-700 hover:text-brand-stone-700'
                     }`}
                 >
@@ -431,22 +432,55 @@ export default function Activities() {
                 </button>
               ))}
             </div>
+            <div role="group" aria-label="表示方法" className="flex shrink-0 items-center rounded-xl border border-[#DDE5E1] bg-white/80 p-1 shadow-sm">
+              <button type="button" onClick={() => setViewMode('grid')} aria-label="カード表示" aria-pressed={viewMode === 'grid'} className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${viewMode === 'grid' ? 'bg-[#F24735] text-white shadow-sm' : 'text-[#68736E] hover:bg-[#F2F5F3]'}`}>
+                <LayoutGrid className="h-4 w-4" />
+              </button>
+              <button type="button" onClick={() => setViewMode('list')} aria-label="リスト表示" aria-pressed={viewMode === 'list'} className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${viewMode === 'list' ? 'bg-[#F24735] text-white shadow-sm' : 'text-[#68736E] hover:bg-[#F2F5F3]'}`}>
+                <List className="h-4 w-4" />
+              </button>
+            </div>
           </div>
+        </div>
         </div>
 
         <AnimatePresence mode="popLayout">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-48">
-              <div className="w-12 h-12 border-4 border-[#4F5BD5]/20 border-t-[#4F5BD5] rounded-full animate-spin mb-4" />
+              <div className="w-12 h-12 border-4 border-[#168F7F]/20 border-t-[#F24735] rounded-full animate-spin mb-4" />
               <p className="text-[11px] font-black uppercase text-stone-400 tracking-[0.2em] animate-pulse">Loading data...</p>
             </div>
           ) : currentActivities.length > 0 ? (
-            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-32">
+            <motion.div layout className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-32' : 'flex flex-col gap-3 pb-32'}>
               {currentActivities.map((activity, index) => {
                 const isOpen = activity.computedStatus === 'OPEN';
                 const surveysForActivity = surveysByActivity.get(activity.id) || [];
 
-                return (
+                return viewMode === 'list' ? (
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2 }}
+                    key={activity.id}
+                    className="flex items-center gap-2 rounded-2xl border border-[#DDE5E1] bg-white/95 px-3 py-2.5 shadow-[0_3px_12px_rgba(28,50,43,0.05)] sm:px-4"
+                  >
+                    <button type="button" onClick={() => setSelectedActivity(activity as any)} aria-label={`${activity.displayText}の詳細を見る`} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-black ${isOpen ? 'bg-[#E7F6F0] text-[#087C6E]' : 'bg-[#F2F4F3] text-[#68736E]'}`}>{isOpen ? '募集中' : '終了'}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-black leading-5 text-[#18211F] sm:text-base">{activity.displayText}</span>
+                        <span className="mt-0.5 block text-xs font-medium text-[#78837E]">{activity.date ? format(new Date(activity.date), 'M月d日(E)', { locale: jaLocale }) : '---'}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[#78837E]" />
+                    </button>
+                    {surveysForActivity.length > 0 && (
+                      <button type="button" onClick={() => openSurvey(surveysForActivity[0].id)} aria-label="アンケートに回答" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF2F0] text-[#F24735]">
+                        <ClipboardList className="h-4 w-4" />
+                      </button>
+                    )}
+                  </motion.div>
+                ) : (
                   <motion.div
                     layout
                     initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -455,7 +489,7 @@ export default function Activities() {
                     transition={{ duration: 0.3, delay: index * 0.05 }}
                     key={activity.id}
                     className={`bg-white rounded-2xl overflow-hidden border transition-all duration-500 flex flex-col h-full group relative ${isOpen
-                      ? 'border-[#4F5BD5]/20 shadow-[0_15px_35px_-5px_rgba(79,91,213,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(79,91,213,0.2)]'
+                      ? 'border-[#168F7F]/25 shadow-[0_15px_35px_-5px_rgba(22,143,127,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(22,143,127,0.2)]'
                       : 'border-stone-100 shadow-sm hover:shadow-xl'
                       }`}
                   >
@@ -488,7 +522,7 @@ export default function Activities() {
                     </div>
 
                     <div className="p-6 flex flex-col flex-1">
-                      <h3 className="text-lg font-black text-stone-900 leading-tight line-clamp-2 mb-2 group-hover:text-[#D62976] transition-colors duration-500 h-[3rem]">
+                      <h3 className="text-lg font-black text-stone-900 leading-tight line-clamp-2 mb-2 group-hover:text-[#F24735] transition-colors duration-500 h-[3rem]">
                         {activity.displayText}
                       </h3>
 
@@ -521,7 +555,7 @@ export default function Activities() {
                       </div>
                       {surveysForActivity.length > 0 && (
                         <button
-                          onClick={() => navigate(`/surveys/${surveysForActivity[0].id}`)}
+                          onClick={() => openSurvey(surveysForActivity[0].id)}
                           className="mb-4 w-full px-4 py-3 rounded-2xl bg-pink-50 text-[#D62976] border border-pink-100 font-black text-[12px] tracking-widest flex items-center justify-center gap-2 hover:bg-[#D62976] hover:text-white transition-all"
                         >
                           <Sparkles className="w-4 h-4" />
@@ -532,7 +566,7 @@ export default function Activities() {
                         onClick={() => setSelectedActivity(activity as any)}
                         className="w-full group/btn relative flex items-center justify-center gap-3 px-6 py-4 bg-brand-stone-900 text-white rounded-2xl text-[13px] font-black uppercase tracking-[0.2em] overflow-hidden transition-all duration-500 shadow-[0_10px_20px_rgba(0,0,0,0.1)] active:scale-[0.97] hover:-translate-y-1 mt-auto"
                       >
-                        <div className={`absolute inset-0 bg-gradient-to-r from-[#4F5BD5] to-[#D62976] transition-opacity duration-500 ${isOpen ? 'opacity-100' : 'opacity-0 group-hover/btn:opacity-100'
+                        <div className={`absolute inset-0 bg-gradient-to-r from-[#F24735] to-[#168F7F] transition-opacity duration-500 ${isOpen ? 'opacity-100' : 'opacity-0 group-hover/btn:opacity-100'
                           }`} />
                         <span className="relative z-10">詳細を見る</span>
                         <ArrowRight className="w-4 h-4 relative z-10 transition-transform group-hover/btn:translate-x-1" />
@@ -580,7 +614,7 @@ export default function Activities() {
                     type="button"
                     onClick={() => {
                       setIsSurveyCenterOpen(false);
-                      navigate(`/surveys/${item.survey.id}`);
+                      openSurvey(item.survey.id);
                     }}
                     className="w-full p-5 rounded-[1.75rem] border border-stone-100 bg-stone-50/70 hover:bg-white hover:border-pink-100 hover:shadow-[0_18px_35px_rgba(214,41,118,0.08)] transition-all text-left"
                   >
@@ -768,7 +802,7 @@ export default function Activities() {
                           </div>
                         </div>
                         <button
-                          onClick={() => navigate(`/surveys/${(surveysByActivity.get(selectedActivity.id) || [])[0].id}`)}
+                          onClick={() => openSurvey((surveysByActivity.get(selectedActivity.id) || [])[0].id)}
                           className="h-12 px-6 rounded-2xl bg-[#D62976] text-white font-black text-[12px] tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-pink-200 active:scale-95 transition-all"
                         >
                           <Sparkles className="w-4 h-4" />

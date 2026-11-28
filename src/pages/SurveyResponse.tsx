@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, ChevronLeft, Loader2, Send } from 'lucide-react';
@@ -27,12 +27,17 @@ const inputClassName =
 
 export default function SurveyResponse() {
   const { id } = useParams();
+  const location = useLocation();
   const queryClient = useQueryClient();
   const { currentUser } = useAuthStore();
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [optionCounts, setOptionCounts] = useState<Record<string, number>>({});
   const [surveyPassword, setSurveyPassword] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const requestedReturnTo = (location.state as { returnTo?: unknown } | null)?.returnTo;
+  const returnTo = typeof requestedReturnTo === 'string' && requestedReturnTo.startsWith('/') && !requestedReturnTo.startsWith('//')
+    ? requestedReturnTo
+    : '/activities';
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['survey-response', id, currentUser?.id],
@@ -251,7 +256,7 @@ export default function SurveyResponse() {
               {question.required && <span className="ml-[8px] text-[#d93025]">*</span>}
             </h3>
             {question.description && (
-              <p className="mt-[4px] pl-[34px] whitespace-pre-wrap text-[15px] leading-[1.7] text-[#4e5a68]">
+              <p className="article-body mt-[4px] pl-[34px] whitespace-pre-wrap text-[#4e5a68]">
                 {question.description}
               </p>
             )}
@@ -328,7 +333,7 @@ export default function SurveyResponse() {
           <AlertCircle className="mx-auto mb-5 h-16 w-16 text-rose-500" />
           <h1 className="mb-3 text-2xl font-bold text-stone-900">フォームを表示できません</h1>
           <p className="mb-8 text-sm text-stone-500">回答対象外、またはフォームが終了している可能性があります。</p>
-          <Link to="/activities" className="inline-flex rounded-[10px] bg-stone-900 px-6 py-3 font-semibold text-white">
+          <Link to={returnTo} className="inline-flex rounded-[10px] bg-stone-900 px-6 py-3 font-semibold text-white">
             活動へ戻る
           </Link>
         </div>
@@ -383,7 +388,7 @@ export default function SurveyResponse() {
           >
             <div className="pb-[24px]">
               <Link
-                to="/activities"
+                to={returnTo}
                 className="inline-flex items-center gap-[6px] rounded-full border border-[#ece7df] bg-white px-[15px] py-[9px] text-[13px] font-medium text-[#4a4a4a] shadow-[0_2px_10px_rgba(0,0,0,0.05)]"
               >
                 <ChevronLeft className="h-[15px] w-[15px]" />
@@ -392,11 +397,11 @@ export default function SurveyResponse() {
             </div>
 
             <header className="pb-[18px]">
-              <h1 className="max-w-[1040px] text-[34px] font-bold leading-[1.42] tracking-[-0.02em] text-[#1f2937] sm:text-[38px]">
+              <h1 className="article-title max-w-[1040px] tracking-[-0.02em] text-[#1f2937]">
                 {survey.title}
               </h1>
               {survey.description && (
-                <p className="mt-[28px] max-w-[760px] whitespace-pre-wrap text-[17px] font-normal leading-[1.6] text-[#202124]">
+                <p className="article-subtitle mt-[28px] max-w-[760px] whitespace-pre-wrap text-[#202124]">
                   {survey.description}
                 </p>
               )}

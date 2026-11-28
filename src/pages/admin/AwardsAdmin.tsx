@@ -423,14 +423,14 @@ export default function AwardsAdmin() {
     <div className="space-y-6 pb-20 sm:space-y-10 sm:pb-24">
       <style>{spinnerStyle}</style>
       {/* ── Header ── */}
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end sm:gap-6">
-        <div className="flex items-start gap-3 sm:gap-5">
-          <div className="w-1.5 h-16 rounded-full bg-gradient-to-b from-[#D62976] to-[#4F5BD5] mt-1 hidden sm:block" />
+      <div className="admin-page-header">
+        <div className="admin-page-header-title">
+          <div className="w-1.5 h-10 rounded-full bg-gradient-to-b from-[#F24735] to-[#168F7F]" />
           <div className="flex flex-col gap-1.5 sm:gap-2">
-            <h1 className="text-[2.2rem] font-black text-stone-900 tracking-tighter leading-none sm:text-4xl">表彰・資格</h1>
+            <h1 className="admin-page-title text-stone-900 tracking-tighter">表彰・資格</h1>
             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.32em] sm:text-[11px] sm:tracking-[0.4em]">
               <span className="text-stone-400">Management</span>
-              <span className="text-[#D62976]">Console</span>
+              <span className="text-[#F24735]">Console</span>
             </div>
           </div>
         </div>
@@ -440,13 +440,13 @@ export default function AwardsAdmin() {
       <div className="grid w-full grid-cols-2 gap-2 rounded-2xl bg-stone-100 p-1.5 sm:flex sm:w-fit sm:items-center">
         <button
           onClick={() => setActiveTab('members')}
-          className={`rounded-xl px-3 py-3 text-[14px] font-black transition-all sm:px-6 sm:text-[16px] sm:uppercase sm:tracking-widest ${activeTab === 'members' ? 'bg-white text-[#4F5BD5] shadow-lg' : 'text-stone-600'}`}
+          className={`rounded-xl px-3 py-3 text-[14px] font-black transition-all sm:px-6 sm:text-[16px] sm:uppercase sm:tracking-widest ${activeTab === 'members' ? 'bg-white text-[#168F7F] shadow-lg' : 'text-stone-600'}`}
         >
           メンバー活動
         </button>
         <button
           onClick={() => setActiveTab('ranking')}
-          className={`rounded-xl px-3 py-3 text-[14px] font-black transition-all sm:px-6 sm:text-[16px] sm:uppercase sm:tracking-widest ${activeTab === 'ranking' ? 'bg-white text-[#D62976] shadow-lg' : 'text-stone-600'}`}
+          className={`rounded-xl px-3 py-3 text-[14px] font-black transition-all sm:px-6 sm:text-[16px] sm:uppercase sm:tracking-widest ${activeTab === 'ranking' ? 'bg-white text-[#F24735] shadow-lg' : 'text-stone-600'}`}
         >
           活動表彰
         </button>
@@ -457,19 +457,19 @@ export default function AwardsAdmin() {
         <div className="space-y-4 sm:space-y-8">
           {/* Search Bar */}
           <div className="relative max-w-2xl group">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-300 group-focus-within:text-[#4F5BD5] transition-colors" />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-300 group-focus-within:text-[#168F7F] transition-colors" />
             <input
               type="text"
               placeholder="学籍番号、氏名、カタカナで検索..."
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setLimit(30); }}
-              className="w-full h-16 pl-14 pr-6 bg-white border-2 border-stone-400 focus:border-[#4F5BD5] rounded-3xl text-[15px] font-bold text-stone-900 transition-all outline-none"
+              className="w-full h-16 pl-14 pr-6 bg-white border-2 border-stone-400 focus:border-[#168F7F] rounded-3xl text-[15px] font-bold text-stone-900 transition-all outline-none"
             />
           </div>
 
           {isLoading ? (
             <div className="py-24 flex flex-col items-center gap-4 text-stone-300">
-              <div className="w-12 h-12 border-4 border-t-[#4F5BD5] border-stone-100 rounded-full animate-spin" />
+              <div className="w-12 h-12 border-4 border-t-[#168F7F] border-stone-100 rounded-full animate-spin" />
               <span className="text-[10px] font-black uppercase">Loading Members...</span>
             </div>
           ) : (
@@ -481,7 +481,7 @@ export default function AwardsAdmin() {
                     className="w-full px-4 sm:px-8 py-5 sm:py-6 flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-3 sm:gap-5 min-w-0">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-stone-50 rounded-2xl flex items-center justify-center font-black text-stone-400 group-hover:bg-[#4F5BD5] group-hover:text-white transition-all text-lg sm:text-xl shrink-0">
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-stone-50 rounded-2xl flex items-center justify-center font-black text-stone-400 group-hover:bg-[#168F7F] group-hover:text-white transition-all text-lg sm:text-xl shrink-0">
                         {m.full_name?.charAt(0)}
                       </div>
                       <div className="text-left min-w-0 flex-1">
@@ -494,12 +494,12 @@ export default function AwardsAdmin() {
                     <div className="flex items-center gap-2 sm:gap-8 shrink-0">
                       <div className="flex items-center gap-2 sm:gap-6">
                         <div className="text-center">
-                          <span className="block text-[12px] font-black text-[#4F5BD5] uppercase tracking-widest mb-0.5 sm:mb-1">学内</span>
-                          <span className="text-lg sm:text-xl font-black text-[#4F5BD5]">{m.internal_count}</span>
+                          <span className="block text-[12px] font-black text-[#168F7F] uppercase tracking-widest mb-0.5 sm:mb-1">学内</span>
+                          <span className="text-lg sm:text-xl font-black text-[#168F7F]">{m.internal_count}</span>
                         </div>
                         <div className="text-center">
-                          <span className="block text-[12px] font-black text-[#D62976] uppercase tracking-widest mb-0.5 sm:mb-1">学外</span>
-                          <span className="text-lg sm:text-xl font-black text-[#D62976]">{m.external_count}</span>
+                          <span className="block text-[12px] font-black text-[#F24735] uppercase tracking-widest mb-0.5 sm:mb-1">学外</span>
+                          <span className="text-lg sm:text-xl font-black text-[#F24735]">{m.external_count}</span>
                         </div>
                       </div>
                       <div className="p-1 sm:p-2 text-stone-300 group-hover:text-stone-600 transition-colors">
@@ -528,13 +528,13 @@ export default function AwardsAdmin() {
                               {m.activities.sort((a, b) => new Date(b.event_date).getTime() - new Date(a.event_date).getTime()).map((act) => (
                                 <div key={act.id} className="bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-stone-100 flex items-center justify-between group/act">
                                   <div className="space-y-1 min-w-0 pr-2">
-                                    <div className={`text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded w-fit ${act.location_type === 'internal' ? 'bg-indigo-50 text-[#4F5BD5]' : 'bg-rose-50 text-[#D62976]'}`}>
+                                    <div className={`text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded w-fit ${act.location_type === 'internal' ? 'bg-teal-50 text-[#168F7F]' : 'bg-rose-50 text-[#F24735]'}`}>
                                       {act.location_type === 'internal' ? '学内' : '学外'}
                                     </div>
                                     <h5 className="font-bold text-stone-800 text-[13px] sm:text-[14px] truncate">{act.title_ja}</h5>
                                     <p className="text-[10px] sm:text-[11px] text-stone-400 font-medium">{format(new Date(act.event_date), 'yyyy/MM/dd')}</p>
                                   </div>
-                                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-200 group-hover/act:text-[#4F5BD5] shrink-0" />
+                                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-200 group-hover/act:text-[#168F7F] shrink-0" />
                                 </div>
                               ))}
                             </div>
@@ -569,13 +569,13 @@ export default function AwardsAdmin() {
       {activeTab === 'ranking' && (
         <div className="space-y-8">
           {/* Condition Builder (Reuse existing logic) */}
-          <div className="flex flex-col overflow-hidden rounded-[1.6rem] border border-stone-200 bg-[#fcfbff] shadow-[0_10px_30px_rgba(15,23,42,0.06)] sm:rounded-[2.5rem] sm:border-stone-100 sm:bg-white sm:shadow-sm">
+          <div className="flex flex-col overflow-hidden rounded-[1.6rem] border border-stone-200 bg-[#F7FAF8] shadow-[0_10px_30px_rgba(15,23,42,0.06)] sm:rounded-[2.5rem] sm:border-stone-100 sm:bg-white sm:shadow-sm">
             <div className="order-2 flex flex-col gap-3 border-b border-stone-200/80 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:border-stone-50 sm:px-8 sm:py-6">
               <div className="flex items-center gap-2.5 sm:gap-3">
-                <Settings2 className="h-4 w-4 text-[#4F5BD5] sm:h-5 sm:w-5" />
-                <h2 className="font-black text-stone-900 text-[14px] sm:text-[15px]">特別な条件を入力してください</h2>
+                <Settings2 className="h-4 w-4 text-[#168F7F] sm:h-5 sm:w-5" />
+                <h2 className="admin-section-title text-stone-900">特別な条件を入力してください</h2>
               </div>
-              <button onClick={addCondition} className="flex h-10 items-center justify-center gap-2 rounded-xl border border-[#cdd7ff] bg-[#eef2ff] px-4 text-[#3f5ae0] font-black text-[12px] shadow-sm sm:h-11 sm:px-5 sm:py-2.5">
+              <button onClick={addCondition} className="flex h-10 items-center justify-center gap-2 rounded-xl border border-[#B1DED2] bg-[#EAF6F2] px-4 text-[#087C6E] font-black text-[12px] shadow-sm sm:h-11 sm:px-5 sm:py-2.5">
                 <Plus className="h-4 w-4" />
                 条件を追加
               </button>
@@ -598,13 +598,13 @@ export default function AwardsAdmin() {
                       min={0}
                       value={requiredTotalCountInput}
                       onChange={(e) => setRequiredTotalCountInput(e.target.value)}
-                      className="h-11 w-full rounded-xl border border-[#cdd7ff] bg-white px-4 text-sm font-black text-stone-900 outline-none focus:border-[#4F5BD5]"
+                      className="h-11 w-full rounded-xl border border-[#B1DED2] bg-white px-4 text-sm font-black text-stone-900 outline-none focus:border-[#168F7F]"
                     />
                   </label>
                   <button
                     type="button"
                     onClick={applyTotalRequirement}
-                    className="h-11 shrink-0 rounded-xl border border-[#cdd7ff] bg-[#eef2ff] px-4 text-[12px] font-black text-[#3f5ae0] shadow-sm transition hover:bg-[#e4ebff]"
+                    className="h-11 shrink-0 rounded-xl border border-[#B1DED2] bg-[#EAF6F2] px-4 text-[12px] font-black text-[#087C6E] shadow-sm transition hover:bg-[#e4ebff]"
                   >
                     {isApplyingTotalFilter ? '...' : 'OK'}
                   </button>
@@ -623,28 +623,28 @@ export default function AwardsAdmin() {
                   </div>
                   <div className="grid grid-cols-2 gap-3 sm:col-span-10 sm:flex sm:flex-wrap sm:gap-8 sm:mt-0">
                     <div className="flex min-w-0 flex-col gap-1.5">
-                      <label className="pl-1 text-[12px] font-black text-[#4F5BD5] sm:text-[14px] sm:uppercase sm:tracking-widest">学内活動</label>
+                      <label className="pl-1 text-[12px] font-black text-[#168F7F] sm:text-[14px] sm:uppercase sm:tracking-widest">学内活動</label>
                       <div className="relative">
-                        <div className="absolute left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#4F5BD5]" />
+                        <div className="absolute left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#168F7F]" />
                         <input
                           type="number"
                           min={0}
                           value={c.minInternal}
                           onChange={e => updateCondition(c.id, 'minInternal', e.target.value)}
-                          className="h-11 w-full rounded-xl border border-stone-200 bg-stone-50 pl-8 pr-3 text-sm font-black text-stone-900 outline-none focus:border-[#4F5BD5] focus:bg-white sm:h-10 sm:w-28 sm:rounded-lg sm:border-transparent sm:pr-4"
+                          className="h-11 w-full rounded-xl border border-stone-200 bg-stone-50 pl-8 pr-3 text-sm font-black text-stone-900 outline-none focus:border-[#168F7F] focus:bg-white sm:h-10 sm:w-28 sm:rounded-lg sm:border-transparent sm:pr-4"
                         />
                       </div>
                     </div>
                     <div className="flex min-w-0 flex-col gap-1.5">
-                      <label className="pl-1 text-[12px] font-black text-[#D62976] sm:text-[14px] sm:uppercase sm:tracking-widest">学外活動</label>
+                      <label className="pl-1 text-[12px] font-black text-[#F24735] sm:text-[14px] sm:uppercase sm:tracking-widest">学外活動</label>
                       <div className="relative">
-                        <div className="absolute left-3 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#D62976]" />
+                        <div className="absolute left-3 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#F24735]" />
                         <input
                           type="number"
                           min={0}
                           value={c.minExternal}
                           onChange={e => updateCondition(c.id, 'minExternal', e.target.value)}
-                          className="h-11 w-full rounded-xl border border-stone-200 bg-stone-50 pl-8 pr-3 text-sm font-black text-stone-900 outline-none focus:border-[#D62976] focus:bg-white sm:h-10 sm:w-28 sm:rounded-lg sm:border-transparent sm:pr-4"
+                          className="h-11 w-full rounded-xl border border-stone-200 bg-stone-50 pl-8 pr-3 text-sm font-black text-stone-900 outline-none focus:border-[#F24735] focus:bg-white sm:h-10 sm:w-28 sm:rounded-lg sm:border-transparent sm:pr-4"
                         />
                       </div>
                     </div>
@@ -673,7 +673,7 @@ export default function AwardsAdmin() {
           <div className="space-y-4">
             <div className="grid w-full grid-cols-2 gap-2 rounded-xl bg-stone-100 p-1.5 sm:flex sm:w-fit sm:items-center sm:gap-3">
               <button onClick={() => setRankingView('qualified')} className={`px-4 py-2 rounded-lg text-[14px] font-black ${rankingView === 'qualified' ? 'bg-white text-emerald-600 shadow-sm' : 'text-stone-600'}`}>対象者</button>
-              <button onClick={() => setRankingView('all')} className={`px-4 py-2 rounded-lg text-[14px] font-black ${rankingView === 'all' ? 'bg-white text-[#4F5BD5] shadow-sm' : 'text-stone-600'}`}>全員</button>
+              <button onClick={() => setRankingView('all')} className={`px-4 py-2 rounded-lg text-[14px] font-black ${rankingView === 'all' ? 'bg-white text-[#168F7F] shadow-sm' : 'text-stone-600'}`}>全員</button>
             </div>
 
             <div className="bg-white rounded-3xl border border-stone-100 shadow-sm">
@@ -692,12 +692,12 @@ export default function AwardsAdmin() {
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-2">
                       <div className="rounded-xl bg-white px-3 py-2 shadow-sm">
-                        <p className="text-[10px] font-black text-[#4F5BD5]">学内</p>
-                        <p className="mt-1 text-[15px] font-black text-[#4F5BD5]">{m.internal_count}</p>
+                        <p className="text-[10px] font-black text-[#168F7F]">学内</p>
+                        <p className="mt-1 text-[15px] font-black text-[#168F7F]">{m.internal_count}</p>
                       </div>
                       <div className="rounded-xl bg-white px-3 py-2 shadow-sm">
-                        <p className="text-[10px] font-black text-[#D62976]">学外</p>
-                        <p className="mt-1 text-[15px] font-black text-[#D62976]">{m.external_count}</p>
+                        <p className="text-[10px] font-black text-[#F24735]">学外</p>
+                        <p className="mt-1 text-[15px] font-black text-[#F24735]">{m.external_count}</p>
                       </div>
                     </div>
                   </div>
@@ -706,8 +706,8 @@ export default function AwardsAdmin() {
               <div className="hidden w-full overflow-hidden sm:block">
                 <div className="grid grid-cols-12 px-4 sm:px-8 py-4 bg-stone-50 text-[12px] sm:text-[15px] font-black uppercase tracking-widest">
                   <div className="col-span-5 sm:col-span-6 text-stone-500">メンバー</div>
-                  <div className="col-span-2 text-center text-[#4F5BD5]">学内</div>
-                  <div className="col-span-2 text-center text-[#D62976]">学外</div>
+                  <div className="col-span-2 text-center text-[#168F7F]">学内</div>
+                  <div className="col-span-2 text-center text-[#F24735]">学外</div>
                   <div className="col-span-3 sm:col-span-2 text-right text-stone-500">合計</div>
                 </div>
                 <div className="divide-y divide-stone-50">
@@ -720,8 +720,8 @@ export default function AwardsAdmin() {
                           <p className="text-[10px] sm:text-[11px] text-stone-400 truncate">{m.mssv}</p>
                         </div>
                       </div>
-                      <div className="col-span-2 text-center font-black text-[#4F5BD5] text-sm sm:text-base">{m.internal_count}</div>
-                      <div className="col-span-2 text-center font-black text-[#D62976] text-sm sm:text-base">{m.external_count}</div>
+                      <div className="col-span-2 text-center font-black text-[#168F7F] text-sm sm:text-base">{m.internal_count}</div>
+                      <div className="col-span-2 text-center font-black text-[#F24735] text-sm sm:text-base">{m.external_count}</div>
                       <div className="col-span-3 sm:col-span-2 text-right font-black text-stone-900 text-sm sm:text-base">{m.total_count}</div>
                     </div>
                   ))}
